@@ -1,30 +1,16 @@
-<!DOCTYPE html>
-<html lang="az">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zərf — belə səhifə yoxdur</title>
-<meta name="robots" content="noindex">
-<style>
-  html,body{height:100%;margin:0}
-  body{
-    background:#000; color:#E1E0CC;
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:18px; text-align:center; padding:24px;
-  }
-  h1{font-size:clamp(52px,16vw,120px); margin:0; letter-spacing:-.06em; font-weight:600}
-  p{margin:0; color:rgba(225,224,204,.6); font-size:15px; line-height:1.5; max-width:34ch}
-  a{
-    margin-top:8px; display:inline-block; text-decoration:none;
-    background:#E1E0CC; color:#000; font-weight:600; font-size:15px;
-    padding:14px 26px; border-radius:999px;
-  }
-</style>
-</head>
-<body>
-  <h1>Zərf</h1>
-  <p>Belə səhifə yoxdur. Ola bilsin link köhnəlib və ya səhv yazılıb.</p>
-  <a href="/">Nümunələrə bax</a>
-</body>
-</html>
+<!doctype html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · Zərf</title><meta name="robots" content="noindex">
+<style>*{box-sizing:border-box}body{background:radial-gradient(ellipse at 50% 10%,#761c35,#240d19);color:#fff5e4;min-height:100svh;display:grid;place-items:center;margin:0;text-align:center;padding:24px;font:18px/1.55 system-ui}main{max-width:510px}img{width:min(70vw,295px);display:block;margin:auto}h1{font:500 clamp(36px,6vw,68px)/1 Georgia;margin:22px 0}small{color:#ffd391;letter-spacing:3px}a{display:inline-block;padding:13px 24px;border-radius:40px;background:#fff5e4;color:#420d20;text-decoration:none;font-weight:600;margin-top:12px}</style></head>
+<body><main><img src="/img/atelier/mektub.webp" alt=""><small>ZƏRF · 404</small><h1>Səhifə tapılmadı</h1><p>Linki yoxla və ya açıqcalara bax.</p><a href="/#numuneler">Açıqcalara bax →</a></main>
+<script>
+const l=location.pathname.split('/')[1];
+const copy=l==='ru'?['Страница не найдена','Проверь ссылку или выбери открытку.','К открыткам']:l==='en'?['Page not found','Check the link or browse the collection.','Browse cards']:null;
+if(copy){
+ document.documentElement.lang=l;
+ document.querySelector('h1').textContent=copy[0];
+ document.querySelector('p').textContent=copy[1];
+ document.querySelector('a').textContent=copy[2]+' →';
+ document.querySelector('a').href='/'+l+'/#numuneler';
+}
+</script></body></html>
