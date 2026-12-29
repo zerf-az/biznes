@@ -1,0 +1,35 @@
+ru 390 before [888, 432]
+ru 390 after [756, 399]
+axe buket []
+axe ad-gunu []
+axe hekaye []
+tier  Простой 5 ₼ 10 ₼ готово за день  Если хочется сказать главное.  Любой п
+tier  советую С фото 10 ₼ 20 ₼ готово за день  Лучший выбор для дня рождения
+tier  История 17 ₼ 35 ₼ готово за 2–3 дня  Чтобы рассказать целый год о челов
+ru 1440 before [904, 415]
+ru 1440 after [876, 396]
+ru 320 after [800, 458]
+ru 768 after [780, 408]
+en 390 after [1232, 504]
+axe buket []
+axe ad-gunu []
+axe hekaye []
+tier  Simple 5 ₼ 10 ₼ ready in a day  When you want to say one thing.  Any ex
+tier  my pick With photos 10 ₼ 20 ₼ ready in a day  The best choice for birth
+tier  Story 17 ₼ 35 ₼ ready in 2–3 days  To tell the story of a whole year.
+en 1440 after [1040, 430]
+en 320 after [1076, 633]
+en 768 after [736, 356]
+az 390 after [1124, 608]
+axe buket []
+axe ad-gunu []
+axe hekaye []
+tier  Sadə 5 ₼ 10 ₼ bir günə hazır  Bir cümlə demək istəyirsənsə.  İstənilən
+tier  məsləhətim Şəkilli 10 ₼ 20 ₼ bir günə hazır  Ad günü və ildönümü üçün ə
+tier  Hekayə 17 ₼ 35 ₼ 2–3 günə hazır  Bir adamın bütün ilini danışmaq üçün.
+az 1440 after [1104, 475]
+az 320 after [1084, 407]
+az 768 after [772, 357]
+ru spacing 16.0
+az spacing 16.0
+en spacing 16.0
