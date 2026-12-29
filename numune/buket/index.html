@@ -3704,8 +3704,18 @@ m6qPKhc7ckTT26WOn6XQrg7c180izbumDUAPTj133Rxs8jF+jhxZXZgnkNpLk+20fBNskK+JtutIFgqx
       if (t) t.parentNode.removeChild(t);
       document.open(); document.write(h); document.close();
       // Public samples and their editor previews only. The native gift works independently.
+      // Paint the sealed entrance synchronously, even on a cold or interrupted load.
+      var primer = document.createElement("style");
+      primer.textContent =
+        '#gate:not(.go):not([data-zr]){background:#f8ead8;color:#521a28}' +
+        '#gate:not(.go):not([data-zr]) :is(.gate-k,.gate-from,.gate-ses){color:inherit}' +
+        '#gate:not(.go):not([data-zr])::before{content:"Z";display:grid;place-items:center;position:absolute;' +
+        'inset:0;margin:auto;width:64px;height:64px;border-radius:50%;color:#ffe5aa;font:italic 32px Georgia,serif;' +
+        'background:radial-gradient(circle at 35% 25%,#ad3040,#62091c 73%);border:4px double #d6995d;box-shadow:0 7px 19px #34021238}' +
+        'body:has(#gate:not(.go)) .flat{visibility:hidden}';
+      document.head.appendChild(primer);
       var art = document.createElement("script");
-      art.src = "/reveal/scene.js";
+      art.src = "/reveal/scene.js?v=3";
       document.head.appendChild(art);
     });
   }

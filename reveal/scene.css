@@ -14,7 +14,7 @@
 }
 #gate[data-zr]::before {
   content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);
-  transition:opacity .88s .12s ease;
+  transition:opacity 1.04s .14s ease;
 }
 #gate[data-zr].go::before {opacity:0}
 #gate[data-zr] :is(.gate-top,.gate-bot) {
@@ -55,12 +55,13 @@
 [data-zr=rose] .zr-art img:last-child {filter:drop-shadow(0 12px 10px #38051155);transform:scale(1)}
 [data-zr=wish] .zr-art img:last-child {transform:scale(1)}
 #gate.go .zr-art {pointer-events:none}
-#gate.go .zr-art :is(img,span) {opacity:0;transition:transform .93s var(--ease),opacity .54s .22s ease}
+#gate.go .zr-art span {opacity:0;transition:opacity .62s .24s ease}
+#gate.go .zr-art img {opacity:0;transition:transform 1.14s var(--ease),opacity .72s .18s ease}
+#gate.go[data-zr=rose] .zr-art img:last-child {transform:translateY(-5%) rotate(14deg) scale(1.12)}
+#gate.go[data-zr=rose] .zr-art img:first-child {transform:translateY(7%) rotate(-12deg) scale(1.12)}
+#gate.go[data-zr=wish] .zr-art img:first-child {transform:translateY(23%) scale(.93)}
+#gate.go[data-zr=wish] .zr-art img:last-child {transform:translateY(-58%) rotate(-12deg)}
 #gate.go .zr-art::before,#gate.go .zr-art::after {opacity:0;transition:opacity .56s}
-#gate.go[data-zr=rose] .zr-art img:first-child {transform:rotate(-28deg) scale(1.28)}
-#gate.go[data-zr=rose] .zr-art img:last-child {transform:scale(1.5) rotate(18deg)}
-#gate.go[data-zr=wish] .zr-art img:first-child {transform:translateY(28%) scale(.95)}
-#gate.go[data-zr=wish] .zr-art img:last-child {transform:translateY(-46%) rotateZ(-14deg) scale(1.06)}
 @media (prefers-reduced-motion:no-preference) {
   [data-zr=rose]:not(.go) .zr-art img:first-child {animation:zr-leaves 2.2s var(--ease)}
   [data-zr=rose]:not(.go) .zr-art img:last-child {animation:zr-bloom 3.6s var(--ease)}
@@ -86,17 +87,10 @@
 }
 /* Keep Tab on visible actions. The native .go state owns the handoff. */
 body:has(#gate:not(.go)) > :is(.bq-hint,.bq-kart,#mute,.cue),
-body:has(#gate[data-zr]:not(.go)) > .flat,
 #gate.go :is(.gate-btn,.gate-ses),
 .bq-hint:not(.on) button,.cue:not(.on) button,.cue.wish button,
 .bq-head.away ~ .flat button {visibility:hidden}
 body:has(#gate) button:focus-visible {outline:3px solid #006eb3;outline-offset:3px;box-shadow:0 0 0 3px white}
-.bq-hint.on {bottom:calc(113px + env(safe-area-inset-bottom))}
-.bq-hint.on ~ .bq-kart {
-  opacity:1; pointer-events:auto;transform:translateX(-50%);
-  bottom:calc(54px + env(safe-area-inset-bottom)); height:48px;
-  width:max-content; max-width:92vw; margin:0;white-space:nowrap;
-}
 .bq-hint.on ~ .bq-kart:not(.on) {
   color:#7c1f34; background:#fff9ed;border:1px solid #af7e70;box-shadow:none;
 }
@@ -116,28 +110,271 @@ body:has(#gate) button:focus-visible {outline:3px solid #006eb3;outline-offset:3
   [data-zr=wish].go .zr-art span::after {opacity:1;transition:opacity .3s}
 }
 @keyframes zr-light {0%,100% {opacity:0} 46% {opacity:1}}
-/* In short editor frames keep the hints off the seal and both actions in reach. */
-@media (max-height:710px) {
-  .bq-hint.on {
-    bottom:calc(53px + env(safe-area-inset-bottom))!important;
-    text-align:right; padding:0 calc(50% + 4px) 0 3px; box-sizing:border-box;
-    display:flex;justify-content:flex-end;align-items:center;gap:4px;
-  }
-  .bq-hint.on p {
-    position:absolute;bottom:100%;left:0;right:0;text-align:center;
-    font-size:clamp(15px,4.5vw,19px);margin:0 0 6px;
-  }
-  .bq-hint.on .bq-cnt {white-space:nowrap; font-size:12px; margin:0}
-  .bq-hint.on .next-flower,.bq-hint.on ~ .bq-kart {
-    padding:0 9px; font-size:clamp(11px,3.25vw,14px);
-    min-width:0;white-space:normal;line-height:1.2;height:46px;max-width:calc(50vw - 14px);
-  }
-  .bq-hint.on ~ .bq-kart {left:calc(50% + 4px);transform:none; bottom:calc(53px + env(safe-area-inset-bottom))}
-  body:not(:has(#zerf-imza)) :is(.bq-hint.on,.bq-hint.on ~ .bq-kart) {bottom:18px!important}
+/* Offer the flower and the card together. Allow space for the sample badge. */
+.bq-hint.on {
+  bottom:calc(53px + env(safe-area-inset-bottom))!important;
+  text-align:right; padding:0 calc(50% + 6px) 0 3px; box-sizing:border-box;
+  display:flex;justify-content:flex-end;align-items:center;gap:7px;
 }
+.bq-hint.on p {
+  position:absolute;bottom:100%;left:0;right:0;text-align:center;
+  font-size:clamp(16px,4.65vw,21px);margin:0 0 10px;line-height:1.2;
+}
+.bq-hint.on .bq-cnt {white-space:nowrap; font-size:12px; margin:0}
+.bq-hint.on .next-flower,.bq-hint.on ~ .bq-kart {
+  padding:0 clamp(8px,2.8vw,18px); font-size:clamp(11.5px,3.45vw,15px);
+  min-width:0;white-space:normal;line-height:1.2;height:46px;max-width:calc(50vw - 14px);
+}
+.bq-hint.on ~ .bq-kart {
+  left:calc(50% + 4px);bottom:calc(53px + env(safe-area-inset-bottom));
+  opacity:1;pointer-events:auto;transform:none;width:max-content;margin:0;
+}
+body:not(:has(#zerf-imza)) :is(.bq-hint.on,.bq-hint.on ~ .bq-kart) {bottom:18px!important}
 /* The animated cake rises behind this line in short WebGL previews. */
 .cue.on .cue-t {
   width:fit-content;max-width:94vw;box-sizing:border-box;
   margin-inline:auto;padding:4px 13px;color:#fff7e9;
   background:#211319ed;border-radius:14px;text-wrap:balance;
+}
+
+/* The lid and the rose give way to the gift on the same pool of light. */
+.flat[data-zr-pending] {visibility:hidden}
+.flat[data-zr-stage] {
+  --zr-cubic:cubic-bezier(.21,.74,.21,1);
+  --zr-apron:calc(16px + env(safe-area-inset-bottom));
+  padding:0;
+}
+body:has(#zerf-imza) .flat[data-zr-stage] {--zr-apron:calc(54px + env(safe-area-inset-bottom))}
+.flat[data-zr-stage=rose] {
+  --zr-diameter:min(98vw,52vh,570px);
+  background:radial-gradient(ellipse at 50% 40%,#fffaf3 8%,#f8ead8 65%,#edd5bb);
+}
+[data-zr-stage=rose] .bunch {
+  position:absolute;inset:calc(50% + 28px - var(--zr-apron)/2) auto auto 50%;
+  width:var(--zr-diameter);height:var(--zr-diameter);
+  transform:translate(-50%,-50%);filter:none;
+}
+[data-zr-stage=rose] .bunch::before {
+  content:"";position:absolute;inset:0;
+  background:url(sleeve.webp) center/100% no-repeat;
+  filter:drop-shadow(0 11px 8px #50121d33);
+}
+[data-zr-stage=rose] :is(.sprigs,.paper,.f-fl span) {display:none}
+[data-zr-stage=rose] .bunch button.f-fl {
+  position:absolute;left:var(--x)!important;top:var(--y)!important;
+  width:var(--size);height:var(--size);padding:0;border:none;
+  transform:translate(-50%,-50%);border-radius:50%;background:none;
+  filter:none;overflow:visible;isolation:isolate;
+}
+[data-zr-stage=rose] .f-fl::before {
+  content:"";position:absolute;inset:-1%;pointer-events:none;
+  background:url(florets.webp) var(--bloom) / 200% 200% no-repeat;
+  filter:drop-shadow(0 5px 4px #58102240);
+  transform:rotate(var(--tilt)) scale(.96);
+  transition:transform .85s var(--zr-cubic);
+}
+[data-zr-stage=rose] .f-fl.open::before {
+  transform:rotate(calc(var(--tilt) + 14deg)) scale(1.09);
+}
+[data-zr-stage=rose] .bunch .f-fl.open {z-index:2}
+[data-zr-stage=rose] .bunch .f-fl:focus-visible {z-index:3}
+[data-zr-stage=rose] .f-fl:active::before {transform:rotate(var(--tilt)) scale(.88)}
+[data-zr-stage=rose] .f-fl::after {
+  content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.6);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 32% 25%,white,#fad48b 38%,#a06425 87%);
+  box-shadow:0 1px 4px #5027096b,0 0 10px #ffdc7d;
+  transition:opacity .4s,transform .65s var(--zr-cubic);
+}
+[data-zr-stage=rose] .f-fl.open::after {opacity:1;transform:translate(-50%,-50%) scale(1)}
+[data-zr-stage=rose] .f-fl:nth-of-type(1) {--x:37%;--y:24%;--size:33%;--tilt:-22deg;--bloom:0 0;--i:1}
+[data-zr-stage=rose] .f-fl:nth-of-type(2) {--x:63%;--y:24%;--size:33%;--tilt:22deg;--bloom:100% 0;--i:2}
+[data-zr-stage=rose] .f-fl:nth-of-type(3) {--x:21%;--y:41%;--size:29%;--tilt:-41deg;--bloom:0 100%;--i:3}
+[data-zr-stage=rose] .f-fl:nth-of-type(4) {z-index:1;--x:50%;--y:40%;--size:31%;--tilt:4deg;--bloom:100% 100%;--i:0}
+[data-zr-stage=rose] .f-fl:nth-of-type(5) {--x:79%;--y:41%;--size:29%;--tilt:44deg;--bloom:0 0;--i:4}
+[data-zr-stage=rose] .f-fl:nth-of-type(6) {--x:35%;--y:56%;--size:30%;--tilt:-21deg;--bloom:100% 0;--i:5}
+[data-zr-stage=rose] .f-fl:nth-of-type(7) {--x:64%;--y:55%;--size:31%;--tilt:12deg;--bloom:0 100%;--i:6}
+
+/* A star-studded cake. The original controls light and extinguish each wick. */
+.flat[data-zr-stage=wish] {
+  --zr-diameter:min(100vw,58vh,620px);
+  background:radial-gradient(ellipse at 50% 49%,#26486c,#101f39 52%,#090e1a 88%);
+}
+[data-zr-stage=wish] .f-cake {
+  width:var(--zr-diameter);height:var(--zr-diameter);max-width:none;
+  position:absolute;left:50%;top:calc(48% - var(--zr-apron)/2);
+  transform:translate(-50%,-50%);filter:none;isolation:isolate;
+  background:url(patisserie.webp) center/contain no-repeat;
+  transition:opacity .5s;
+}
+body:has(.yas.on) [data-zr-stage=wish] .f-cake {opacity:.21}
+[data-zr-stage=wish] .f-cake::before {
+  content:"";position:absolute;inset:-22% -15% -5%;pointer-events:none;
+  background:radial-gradient(ellipse 46% 10% at 50% 87%,#010818b8,transparent 90%);
+  z-index:-2;
+}
+[data-zr-stage=wish] .f-cake::after {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 40% 26% at 50% 24%,#ffcc775e,transparent 88%);
+  transition:opacity .75s;
+}
+[data-zr-stage=wish] .f-cake:has(.lit)::after {opacity:1}
+[data-zr-stage=wish] :is(.f-t1,.f-t2) {
+  position:absolute;display:grid;place-items:center;
+  height:12%;width:100%;left:0;padding:0;margin:0;box-shadow:none;
+  background:none;border:none;border-radius:0;overflow:visible;
+}
+[data-zr-stage=wish] :is(.f-t1,.f-t2)::before,
+[data-zr-stage=wish] :is(.f-t1,.f-t2)::after,
+[data-zr-stage=wish] .f-stand {display:none}
+[data-zr-stage=wish] .f-t2 {top:40.4%}
+[data-zr-stage=wish] .f-t1 {top:63%}
+[data-zr-stage=wish] .f-t2 .f-age {
+  color:#59212a;line-height:1;font-size:calc(var(--zr-diameter)*.079);
+}
+[data-zr-stage=wish] .f-t1 .f-script {
+  color:#ffdf99;line-height:1.05;max-width:none;white-space:nowrap;
+  font-size:min(var(--zr-letter,10vw),calc(var(--zr-diameter)*.104))!important;
+  text-shadow:0 1px 3px #002044;
+}
+[data-zr-stage=wish] .f-candles {
+  position:absolute;top:15.1%;left:30%;margin:0;gap:0;
+  height:16.4%;width:40%;display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:space-around;
+}
+[data-zr-stage=wish] .f-candles button.f-c {
+  background:none;box-shadow:none;border:0;border-radius:0;
+  flex:1 1 0;min-width:0;max-width:21%;height:100%;margin:0;padding:0;display:block;
+}
+[data-zr-stage=wish] .f-c:nth-child(even){top:12%}
+[data-zr-stage=wish] .f-c:nth-child(3n){top:4%}
+[data-zr-stage=wish] .f-c:nth-child(5n){top:16%}
+[data-zr-stage=wish] .f-c::before {
+  content:"";position:absolute;inset:0 auto 0 50%;transform:translateX(-50%);
+  width:calc(var(--zr-diameter)*.0145);border-radius:40%/4%;
+  background:linear-gradient(90deg,#350c0033,#ffffff88 33%,transparent 78%,#210b004d),
+    repeating-linear-gradient(-36deg,#ffda93 0px,#a65008 4px,#ffedc8 5px,#fff1da 9px);
+  box-shadow:1px 2px 3px #22031780;
+}
+[data-zr-stage=wish] .f-c::after {
+  content:"";position:absolute;width:1.5px;height:8%;top:-6%;left:49%;background:#533820;
+}
+[data-zr-stage=wish] .f-c i {display:none}
+[data-zr-stage=wish] .f-c.lit i {
+  display:block;position:absolute;inset:auto auto 104% 50%;margin:0;
+  width:calc(var(--zr-diameter)*.022);height:34%;border-radius:54% 46% 50% 50%/74% 78% 22% 26%;
+  background:radial-gradient(ellipse at 51% 71%,#fff 26%,#ffedac 56%,#ff9e39 78%);
+  box-shadow:0 0 6px #fff7ba,0 0 16px #ffab37,0 -1px 34px #ff9c32;
+  transform:translateX(-50%);transform-origin:50% 100%;opacity:1;
+}
+[data-zr-stage=wish] .f-c i::before,[data-zr-stage=wish] .f-c i::after {display:none}
+@media(prefers-reduced-motion:no-preference) {
+  body:has(#gate.go) [data-zr-stage=rose] .bunch::before {animation:zr-wrap 1.35s var(--zr-cubic) both}
+  body:has(#gate.go) [data-zr-stage=rose] .bunch .f-fl {
+    animation:zr-unfold 1.2s calc(.13s + var(--i)*.09s) var(--zr-cubic) both;
+  }
+  body:has(#gate.go) [data-zr-stage=wish] .f-cake {animation:zr-lift 1.48s var(--zr-cubic) both}
+  [data-zr-stage=wish] .f-c.lit i {animation:zr-flame 1.9s ease-in-out infinite alternate}
+  [data-zr-stage=wish] .f-c:nth-child(even) i {animation-delay:-1.1s}
+  [data-zr-stage=wish] .f-c:nth-child(3n) i {animation-duration:1.4s}
+}
+@keyframes zr-lift {
+  from {transform:translate(-50%,-25%) scale(.66)}
+  70% {transform:translate(-50%,-51.5%) scale(1.01)}
+  to {transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes zr-wrap {from{transform:translateY(17%) rotate(-7deg) scale(.65);opacity:.3}}
+@keyframes zr-unfold {
+  from {transform:translate(-50%,1%) scale(.32) rotate(-29deg);opacity:0}
+  68% {transform:translate(-50%,-53%) scale(1.03) rotate(1deg);opacity:1}
+  to {transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes zr-flame {
+  from {transform:translateX(-50%) rotate(5deg) scaleY(.9)}
+  58% {transform:translateX(-50%) rotate(-8deg) scaleY(1.08)}
+  to {transform:translateX(-50%) rotate(0) scaleY(.97)}
+}
+@media(prefers-reduced-motion:reduce) {
+  [data-zr-stage] *, [data-zr-stage] *::before, [data-zr-stage] *::after {
+    animation:none!important;transition:none!important;
+  }
+}
+/* A handwritten thought should remain readable until the next deliberate choice. */
+.bq-hint.on ~ .bq-word:not(:empty) {
+  top:clamp(114px,16.8vh,178px)!important;left:50%!important;
+  transform:translateX(-50%);opacity:1;line-height:1.15;
+  color:#50202a;max-width:94vw;width:fit-content;
+  text-align:center;font-size:clamp(21px,6vw,33px);
+  white-space:normal;overflow-wrap:anywhere;
+}
+.bq-hint.on ~ .bq-word .hand {
+  background:rgba(255,249,235,.94);padding:.06em .52em .13em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+body:has([data-zr-stage=rose]) .bq-k {color:#67373a}
+body:has([data-zr-stage=wish]) .cue .cue-t {color:#fff6df;background:none;text-shadow:0 1px 4px #000}
+body:has([data-zr-stage=wish]) .blow-all {
+  background:#ffdea0;color:#251908;border:1px solid #f9da95;
+}
+body:has([data-zr-stage=wish]) .cue-mic {background:#192d47}
+body:has([data-zr-stage=wish]) .hb.on.away:not(.pop),
+body:has(.hb):not(:has(.yas.on,.ax.on)) .hb.on.away.pop {
+  opacity:1;transform:none;
+}
+@media(max-height:680px) {
+  .bq-head.on .bq-name {font-size:min(48px,12vw);line-height:1}
+  .bq-head.on,.hb.on {top:14px}
+  .bq-hint.on ~ .bq-word:not(:empty) {top:clamp(83px,14vh,97px)!important;font-size:21px}
+  [data-zr-stage=rose].flat {--zr-diameter:min(98vw,50vh)}
+  [data-zr-stage=wish].flat {--zr-diameter:min(98vw,53vh)}
+  body:has([data-zr-stage=wish]) .cue {bottom:50px}
+  body:has([data-zr-stage=wish]):not(:has(#zerf-imza)) .cue {bottom:14px}
+}
+/* Keep the wish below the cake without reserving space for hidden controls. */
+body:has([data-zr-stage=wish]) .cue.on.wish {
+  bottom:calc(11vh + env(safe-area-inset-bottom));pointer-events:none;
+}
+body:has([data-zr-stage=wish]) .cue.wish button {position:absolute}
+@media(max-height:600px) {
+  body:has([data-zr-stage=wish]) .cue .cue-t {font-size:clamp(18px,4.3vh,26px);line-height:1.1}
+  body:has([data-zr-stage=wish]) .hb-name {font-size:clamp(32px,8.5vh,48px)}
+}
+@media(max-height:510px) and (orientation:portrait) {
+  [data-zr-stage=wish].flat {--zr-diameter:min(88vw,48vh)}
+  [data-zr-stage=wish] .f-cake {top:calc(44% - var(--zr-apron)/2)}
+  body:has([data-zr-stage=wish]) .cue-mic {min-height:43px;height:43px}
+  body:has([data-zr-stage=wish]) .cue {gap:6px}
+  .bq-hint.on ~ .bq-word:not(:empty){top:73px!important}
+}
+@media(max-height:510px) {
+  [data-zr-stage=rose] .bunch {top:calc(50% + 10px - var(--zr-apron)/2)}
+  [data-zr-stage=rose].flat {--zr-diameter:min(98vw,47vh)}
+}
+@media(max-height:510px) and (min-aspect-ratio:5/4) {
+  /* Landscape: leave the actual 3D camera and hit geometry in the centre. */
+  body:has(#gate.go) [data-zr-stage] {--zr-diameter:min(41vw,83vh)}
+  body:has(#gate.go) [data-zr-stage] :is(.bunch,.f-cake){top:49%}
+  body:has(#gate.go) :is(.hb.on,.bq-head.on) {
+    left:0;top:24%;width:30vw;padding:0 6px;
+  }
+  body:has(#gate.go) :is(.hb-name,.bq-name) {font-size:clamp(24px,5vw,49px)}
+  body:has(#gate.go) :is(.hb-top,.bq-k) {font-size:clamp(16px,3vw,22px)}
+  body:has(#gate.go) .bq-hint.on ~ .bq-word:not(:empty) {
+    top:54%!important;left:15%!important;max-width:29vw;font-size:clamp(16px,3.2vw,24px)
+  }
+  body:has(#gate.go) .bq-hint.on {
+    width:30vw;left:auto;right:0;bottom:40%!important;padding:0 6px;justify-content:center;
+  }
+  body:has(#gate.go) .bq-hint.on p {padding-inline:6px;text-wrap:balance;font-size:16px}
+  body:has(#gate.go) .bq-hint.on ~ .bq-kart {
+    left:85%;transform:translateX(-50%);bottom:calc(40% - 56px)!important;
+    max-width:28vw;font-size:clamp(12px,1.8vw,15px);
+  }
+  body:has(#gate.go) .bq-hint.on .next-flower {font-size:12px;padding-inline:10px}
+  body:has(#gate.go) .cue.on {
+    width:30vw;right:0;left:auto;padding:0 8px;bottom:auto;top:50%;transform:translateY(-50%);
+  }
+  body:has(#gate.go) .cue .cue-t {font-size:20px;line-height:1.05}
+  body:has(#gate.go) .cue.on :is(.cue-mic,.blow-all) {
+    max-width:100%;font-size:13px;padding:6px 10px;line-height:1.18;white-space:normal;
+  }
 }
