@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="az">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#431325">
+<title>Zərf · Buket · DEMO</title>
+<link rel="stylesheet" href="letter.css">
+<body>
+<header><span class="brand">Zərf<span>DEMO</span></span><nav><button lang="az">AZ</button><button lang="ru">RU</button><button lang="en">EN</button></nav></header>
+<main>
+<section id="cover">
+  <h1 tabindex="-1"><span></span><i></i></h1>
+  <button id="unseal">
+    <span class="scene"><img class="envelope" src="../../img/atelier/mektub.webp" width="750" height="685" alt="" fetchpriority="high">
+    <span class="address"><small></small><strong></strong></span>
+    <span class="stamp"><img src="../../img/atelier/buket.webp" width="480" height="620" alt=""></span></span>
+    <span class="cta"></span>
+  </button>
+  <p id="from"></p>
+</section>
+<section id="opened" hidden>
+ <article>
+   <div class="landscape"><img id="memory" alt="" width="600" height="600"><span id="place"></span></div>
+   <div class="paper">
+   <h2 tabindex="-1"></h2>
+   <p id="letter"></p>
+   <div class="sign"><img src="../../img/mohur-kicik.webp" alt="" width="50" height="50"><i></i></div>
+   </div>
+ </article>
+ <button id="replay" class="link"></button>
+</section>
+</main>
+<footer><button id="edit" class="link"></button><button id="next" class="link"></button></footer>
+<dialog aria-labelledby="title">
+ <form>
+ <div class="bar"><h2 id="title"></h2><button type="button" id="close">×</button></div>
+ <p id="notice"></p>
+ <div id="fields"></div>
+ <button type="submit" class="cta"></button>
+ <button type="button" id="copy" class="link"></button>
+ <p role="status"></p><textarea readonly hidden></textarea>
+ <a id="live" target="_blank" rel="noopener noreferrer"></a>
+ <p id="explain"></p>
+ </form>
+</dialog>
+<noscript>DEMO · <a href="https://zerf.store/numune/buket/">Buket · Zərf</a></noscript>
+<script src="moments.js"></script><script src="letter.js"></script>
+</body></html>
