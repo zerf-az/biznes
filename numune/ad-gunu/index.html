@@ -5154,6 +5154,10 @@ qiKO7ky4qdQv5ucjWA2DIiCpfDQP2yLAKMCvYS+zVwRVBnBI9883OgoQ5Q==
       if (y) y.parentNode.removeChild(y);
       if (t) t.parentNode.removeChild(t);
       document.open(); document.write(h); document.close();
+      // Public samples and their editor previews only. The native gift works independently.
+      var art = document.createElement("script");
+      art.src = "/reveal/scene.js";
+      document.head.appendChild(art);
     });
   }
   var Q = new URLSearchParams(location.search), H = new URLSearchParams(location.hash.replace(/^#/, "")), M = {};
