@@ -20,6 +20,7 @@
     const fall = cover.querySelector('.cv-fall');
     const face = fall?.querySelector('.cv-env');
     if (face && !cover.querySelector('canvas#env')) {
+      face.style.setProperty('--letters', Math.max(12, Array.from(face.textContent.trim()).length));
       const folder = document.createElement('label');
       folder.className = 'zs-folder';
       folder.htmlFor = open.id;
