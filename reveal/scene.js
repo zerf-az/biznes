@@ -17,7 +17,11 @@
   if (!copy[lang]) return;
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = '/reveal/scene.css';
+  style.href = '/reveal/scene.css?v=3';
+  const sheet = new Promise((resolve, reject) => {
+    style.onload = resolve;
+    style.onerror = reject;
+  });
   document.head.append(style);
 
   // Don't add a tab stop or start a second player. Native label activation also
@@ -35,6 +39,35 @@
     stack.append(img);
     return img;
   });
+
+  // The lightweight renderer already owns hit testing, notes, names and candles.
+  // Only load its material layers if that renderer is actually in use.
+  const stage = document.querySelector(flower ? '.flat .bunch' : '.flat .f-cake');
+  if (stage) {
+    const textures = flower ? ['sleeve', 'florets'] : ['patisserie'];
+    const load = textures.map(file => {
+      const img = new Image();
+      img.src = '/reveal/' + file + '.webp';
+      return img.decode();
+    });
+    const flat = stage.closest('.flat');
+    const inscription = stage.querySelector(".f-script");
+    if (inscription?.style.fontSize) inscription.style.setProperty("--zr-letter", inscription.style.fontSize);
+    const fallback = () => { delete flat.dataset.zrPending; };
+    flat.dataset.zrPending = '';
+    let expired = false;
+    let timeout;
+    start.addEventListener('click', () => {
+      if (flat.hasAttribute('data-zr-pending')) {
+        timeout = setTimeout(() => { expired = true; fallback(); }, 1800);
+      }
+    }, {once: true});
+    Promise.all([sheet, ...load]).then(() => {
+      clearTimeout(timeout);
+      if (!expired) flat.dataset.zrStage = theme;
+      fallback();
+    }).catch(fallback);
+  }
 
   const hint = document.createElement('p');
   hint.className = 'zr-hint';
@@ -87,9 +120,6 @@
     art.addEventListener('pointerup', () => { stack.style.transform = ''; });
   }
 
-  // In case of a lost connection or a fast tap, never delay or restart the original.
-  Promise.all([...images.map(image => image.decode()), new Promise((resolve, reject) => {
-    if (style.sheet) resolve();
-    else { style.onload = resolve; style.onerror = reject; }
-  })]).then(present).catch(() => {});
+  // Never restart after an early tap. The sealed entrance also works without JS art.
+  Promise.all([sheet, ...images.map(image => image.decode())]).then(present).catch(() => {});
 })();
