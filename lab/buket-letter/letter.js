@@ -14,10 +14,14 @@ const inputs=[26,26,32,32,32,32].map((limit,i)=>{
 const put=(s,t)=>$(s).textContent=t;
 function showLetter(open,focus=true) {
  $('#opened').hidden=!open;$('#cover').hidden=open;
- if(open) $('#memory').src='../../foto/'+moments[id].pic+'.jpg';
+ if(open){
+   const desc={az:['Limonlu iki stəkan çay','Dəniz kənarında iki nəfər','Açıq kitab və fincan'],ru:['Два стакана чая с лимоном','Двое у моря','Раскрытая книга и чашка'],en:['Two glasses of tea with lemon','Two people by the sea','An open book and a cup']};
+   $('#memory').alt=desc[lang][ids.indexOf(id)];
+   $('#memory').src='../../foto/'+moments[id].pic+'.jpg';
+ }
  if(focus) {
    window.scrollTo(0,0);
-   $(open?'article h2':'h1').focus({preventScroll:true});
+   $(open?'article h1':'h1').focus({preventScroll:true});
  }
 }
 function render(){
@@ -26,7 +30,7 @@ function render(){
  $('.address').dataset.size=name.length>16?'long':name.length>8?'medium':'short';
  put('.address small',copy[27]);
  put('#from',lang==='az'?by+' '+copy[3]:copy[3]+' '+by);
- put('article h2',name+',');put('#place',place);
+ put('article h1',name+',');put('#place',place);
  put('#letter',lines.join('\n'));put('.sign i',by);
  put('.brand span',edited?copy[26]:'DEMO');
  $('#unseal').setAttribute('aria-label',copy[2]+' · '+name);

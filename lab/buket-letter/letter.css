@@ -46,7 +46,7 @@ article{margin:25px auto 4px;width:min(89%,440px);color:#341923;background:#fff8
 #memory{display:block;width:100%;height:clamp(135px,28svh,265px);object-fit:cover;object-position:50% 54%}
 #place{position:absolute;bottom:0;left:0;width:100%;text-align:left;padding:40px 14px 12px;color:white;background:linear-gradient(transparent,#21000ced 74%);font-size:14px;letter-spacing:.02em;overflow-wrap:anywhere}
 .paper{text-align:left;padding:clamp(16px,4vw,24px) clamp(11px,3.7vw,25px) 11px}
-.paper h2{font:600 clamp(38px,11vw,54px)/1 Caveat,cursive;color:#811330;letter-spacing:-.02em}
+.paper h1{margin:0;padding:0;font:600 clamp(38px,11vw,54px)/1 Caveat,cursive;color:#811330;letter-spacing:-.02em}
 #letter{font:600 clamp(19px,5.4vw,26px)/1.44 Cormorant,Georgia,serif;white-space:pre-line;margin:17px auto 22px}
 .sign{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #d9bda3;padding-top:13px;gap:15px}
 .sign i{font:600 32px/1.1 Caveat,cursive;color:#891530;overflow-wrap:anywhere}
