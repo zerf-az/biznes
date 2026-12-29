@@ -1,0 +1,152 @@
+/* The invitation stays a single envelope. Under it, compare the three ways to open it. */
+.z-purpose,.z-quote {display:none}
+.welcome.z-choice .letter-tabs {
+  display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:7px;width:100%;
+}
+:lang(ru) .welcome.z-choice .letter-tabs {grid-template-columns:.88fr 1.32fr 1fr}
+.z-choice .letter-tabs button {
+  display:grid;grid-template-columns:max-content max-content;align-content:center;
+  justify-content:center;align-items:center;column-gap:5px;row-gap:2px;
+  padding:7px 2px;min-width:0;min-height:58px;
+  line-height:1.25;font-size:clamp(12px,3.38vw,15px);border-radius:16px;
+  background-color:#3d071a3d;border:1px solid #ffe8c44d;color:#fff6e9;
+  transition:background-color .35s,color .25s,border-color .25s,transform .3s;
+}
+.z-choice .letter-tabs button[aria-pressed=true] {
+  background:#fff6e7;color:#611728;border-color:#ffdfa4;
+  box-shadow:0 4px 14px #29001622,inset 0 0 0 2px #fff6e7,inset 0 0 0 3px #c48a643f;
+}
+.z-choice .letter-tabs svg {width:16px;height:16px}
+.z-choice .z-amount {
+  grid-column:1/-1;display:block;color:#ffdda8;white-space:nowrap;
+  font-size:clamp(12px,3.2vw,13px);font-weight:600;letter-spacing:.01em;
+}
+.z-choice [aria-pressed=true] .z-amount {color:#802940}
+.z-choice :is(.letter-tabs button,.ink-link,.letter-terms a):focus-visible {
+  outline:3px solid #ffda91;outline-offset:3px
+}
+@media(max-width:369px) {
+  .z-choice .letter-tabs button {grid-template-columns:1fr;font-size:12px;column-gap:0;min-height:53px}
+  .z-choice .letter-tabs button svg {display:none}
+  .welcome.z-choice .letter-tabs {gap:4px}
+}
+@media(min-width:900px) {
+  .z-choice .letter-tabs button {min-height:66px}
+}
+@media(max-height:800px) and (max-width:600px) {
+  .z-choice .letter-art {width:min(82vw,37vh)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .z-choice .letter-tabs button:active {transform:scale(.975)}
+  .z-choice .letter-tabs [aria-pressed=true] svg {animation:z-stamp .5s cubic-bezier(.22,.72,.24,1)}
+  @keyframes z-stamp {from {transform:rotate(-18deg) scale(.55)} 68% {transform:rotate(4deg) scale(1.09)}}
+}
+
+/* Three illustrated invitations. The existing All, favourites and category
+   controls keep their full lists. No :has support leaves the original grid. */
+@supports selector(:has(*)) {
+  .shelf:has(.shelf-filters > button:first-child[aria-pressed=true]):has(.shelf-end button):has(.finder input:placeholder-shown) .z-trio {
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,2vw,30px);
+    & > article:nth-child(n+4) {display:none}
+    & > article {
+      --ink:#5e172b;--tone:#f2daca;--paper:#fff8ee;--line:#bb78555c;--sub:#58383a;
+      --angle:-6deg;position:relative;isolation:isolate;min-width:0;
+      border-radius:19px;color:var(--ink);border:1px solid var(--line);
+      background:radial-gradient(ellipse 70% 55% at 28% 10%,var(--paper),transparent),linear-gradient(156deg,var(--tone),var(--paper) 82%);
+    }
+    & > article:nth-child(2) {
+      --angle:5deg;--ink:#ffe2a8;--sub:#f2ebde;--tone:#253e5c;--paper:#101d34;--line:#b99a7959;
+    }
+    & > article:nth-child(3) {
+      --angle:-4deg;--ink:#ffdfb2;--sub:#fff1e1;--tone:#84283f;--paper:#420f23;--line:#efbe8152;
+    }
+    & .shelf-item {
+      display:flex;flex-direction:column;align-items:flex-start;
+      gap:0;color:inherit;padding:28px clamp(14px,2vw,30px) 24px;border-radius:inherit;
+      text-align:left;min-width:0;height:100%;box-sizing:border-box;
+    }
+    & .save-card {
+      z-index:3;top:9px;right:9px;background:none;border:1px solid transparent;
+      box-shadow:none;color:var(--ink);min-width:44px;min-height:44px;
+    }
+    & .save-card[aria-pressed=true] {background:#ffefdb;color:#831531}
+    & .shelf-photo {
+      order:-1;width:60%;align-self:center;aspect-ratio:4/4.8;height:auto;
+      overflow:visible;padding:6px 6px 24px;margin:4px 0 30px;
+      background:#fff9f0;border-radius:2px;transform:rotate(var(--angle));
+      box-shadow:2px 3px 2px #26071020,6px 12px 20px -6px #1704164d;isolation:isolate;
+      transition:transform .58s cubic-bezier(.22,.72,.2,1);
+    }
+    & .shelf-photo::before {
+      content:"";position:absolute;inset:-5% 31% auto;height:12%;background:#e4ce9bc9;transform:rotate(8deg);z-index:2
+    }
+    & .shelf-photo::after {display:none}
+    & .shelf-photo img {position:static;width:100%;height:100%;object-fit:cover;border-radius:0}
+    & .shelf-photo > span {display:none}
+    & .z-purpose {
+      display:block;order:0;font-size:clamp(11px,1.1vw,13px);font-weight:650;
+      letter-spacing:.05em;color:var(--sub);line-height:1.3
+    }
+    & h3 {order:1;margin:4px 0 6px;font-size:clamp(28px,3vw,45px);line-height:1;color:inherit}
+    & p {order:2;font-size:15px;line-height:1.42;color:var(--sub);margin:0 0 17px}
+    & .z-quote {
+      display:flex;order:3;width:max-content;max-width:100%;align-items:center;gap:10px;margin-top:auto;
+      font-size:15px;font-weight:650;color:var(--ink);white-space:nowrap;
+    }
+    & .z-quote > span {
+      display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;
+      border-left:1px solid var(--line);padding-left:10px;color:inherit;
+    }
+    & .z-quote svg {width:15px;height:15px}
+    & .bouquet-link {position:absolute;bottom:13px;right:16px;z-index:2;color:var(--ink)}
+    & .shelf-item:focus-visible,& .save-card:focus-visible {outline:3px solid currentColor;outline-offset:-5px}
+    @media(hover:hover) and (prefers-reduced-motion:no-preference) {
+      & .shelf-item:hover .shelf-photo {transform:rotate(-1deg) translateY(-3px)}
+    }
+    @media(max-width:840px) {
+      grid-template-columns:1fr;
+      & .shelf-item {
+        display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto auto auto 1fr;
+        padding:19px 16px;column-gap:clamp(14px,5vw,23px);align-content:center;
+      }
+      & .shelf-photo {
+        grid-column:1;grid-row:1/5;width:100%;max-width:148px;justify-self:center;
+        padding:4px 4px 14px;aspect-ratio:4/5;margin:0
+      }
+      & .save-card {top:1px;right:1px}
+      & .save-card svg {width:18px}
+      & .z-purpose {max-width:calc(100% - 28px);font-size:11.5px;letter-spacing:0}
+      & h3 {width:fit-content;font-size:30px;margin:4px 0}
+      & p {font-size:13px;line-height:1.35;margin:0 0 8px}
+      & .z-quote {font-size:14px;align-self:end;gap:8px}
+      & .z-quote > span {padding-left:8px}
+      & .bouquet-link {bottom:7px;right:11px;font-size:11px}
+    }
+    @media(max-width:355px) {
+      & .z-quote {font-size:12px;gap:6px}
+      & .z-quote > span {padding-left:6px;font-size:12px}
+    }
+    @media(min-width:841px) and (max-width:1160px) {
+      & > article:first-child .shelf-item {padding-bottom:52px}
+      & .bouquet-link {left:2vw;right:auto;bottom:4px}
+    }
+    @media(max-width:602px) {
+      & > article:first-child .shelf-item {padding-bottom:45px}
+      & .bouquet-link {bottom:1px;left:calc(34% + 5vw + 5px);right:auto;font-size:12px}
+    }
+  }
+}
+/* Keep the commercial details intact, make each tier legible before a tap. */
+#qiymet .z-compare {gap:6px}
+#qiymet .z-compare button {
+  display:flex;align-items:center;justify-content:flex-start;flex-direction:column;
+  min-width:0;padding:13px 3px 11px;gap:3px;line-height:1.25;font-size:13px
+}
+#qiymet .z-compare strong {margin:0;line-height:1.15;font-size:24px}
+#qiymet .z-extra {display:block;font-size:12px;font-weight:550;text-wrap:balance;line-height:1.3}
+#qiymet .z-compare button:focus-visible {outline:3px solid #8a2341;outline-offset:2px}
+#qiymet :is([data-pack=sade],[data-pack=hekaye]) s {color:#6c5c50}
+#qiymet [data-pack=sekilli] s {color:#f7d6b7}
+@media(prefers-reduced-motion:reduce) {
+  .z-choice .letter-tabs button,.z-trio .shelf-photo,.z-trio .shelf-photo img {transition:none!important}
+}
