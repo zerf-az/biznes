@@ -115,7 +115,7 @@
       }
       & .save-card {top:1px;right:1px}
       & .save-card svg {width:18px}
-      & .z-purpose {max-width:calc(100% - 28px);font-size:11.5px;letter-spacing:0}
+      & .z-purpose {justify-self:start;margin-right:32px;font-size:11.5px;letter-spacing:0}
       & h3 {width:fit-content;font-size:30px;margin:4px 0}
       & p {font-size:13px;line-height:1.35;margin:0 0 8px}
       & .z-quote {font-size:14px;align-self:end;gap:8px}
