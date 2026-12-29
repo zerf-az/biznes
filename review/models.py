@@ -182,6 +182,12 @@ def flowers():
      if var in (1,3):z+=.08*sin(23*x0+a)*q**5
      b=a+w*A*(.42+2.35/count)*(.73+.27*q)-(.34 if var in (0,2) else .11)*q
      d=rad*(.12+.88*sin(q*1.76)**1.36)+(.16+.09*cos(8*x0+a)+.04*sin(21*x0))*q**7*(row+.4)/7+.155*w*q+.1*cos(w*4)*q
+     if kind=='buds':
+      # Cup the tips and lift the outer petals around the same centre.
+      reach=row/(len(layers)-1)
+      d*=1-.25*q**3-.075*(1-reach)*q
+      z+=.93*reach**1.68*q**2
+      b+=.2*(1-reach)*q**2
      return R@Vector((d*cos(b),d*sin(b),z))*.648+Vector((x,y,0))
     sheet(petal,palette[max(0,min(3,(row+random.randrange(-1,2))//2))],32,16)
   if var in [1,3]:
@@ -262,5 +268,5 @@ def wrap():
  # Engraved custom monogram, drawn as strokes
  line([(-.117,-1.691,1.525),(-.103,-1.649,1.525),(.112,-1.649,1.525),(-.102,-1.911,1.525),(.108,-1.911,1.525),(.121,-1.862,1.525)],.015,pearl)
  line([(-.092,-1.78,1.525),(.087,-1.78,1.525)],.007,gold)
-if kind=='florets':flowers();render()
+if kind in ('buds','florets'):flowers();render()
 if kind=='sleeve':wrap();render()

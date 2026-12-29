@@ -1,0 +1,4 @@
+{"test": "bu4061cru740x360", "errors": [], "hold": ["за терпение", "1"], "hit": [true, true, true, true, true, true, true, true, true], "stage": ["rose", false, 0]}
+{"test": "ad4061cru740x360", "errors": [], "flames": 12, "stage": ["wish", false, 0]}
+{"test": "bu4061cru320x458", "errors": [], "hold": ["за терпение", "1"], "hit": [true, true, true, true, true, true, true, true, true], "stage": ["rose", false, 0]}
+{"test": "ad4061cru320x458", "errors": [], "flames": 12, "stage": ["wish", false, 0]}
