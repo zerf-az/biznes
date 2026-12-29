@@ -1,0 +1,129 @@
+/* A folded garnet wallet on the lightweight renderer. The WebGL canvas stays native. */
+#cover .zs-fall {
+  --size:min(84vw,50vh,505px);
+  --grain:repeating-linear-gradient(113deg,#fddbb303,transparent 3px,#18030c09 4px);
+  background:radial-gradient(ellipse at 48% 39%,#702c37 0%,#401323 46%,#1f0813 85%);
+  perspective:1350px;padding:0;isolation:isolate;
+}
+.zs-fall .cv-env,.zs-folder {
+  position:absolute;width:var(--size);height:calc(var(--size)*.68);
+  top:53%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);
+  border-radius:5px;box-sizing:border-box;
+}
+#cover .zs-fall .cv-env {
+  width:calc(var(--size)*.91);height:calc(var(--size)*.62);
+  display:grid;place-items:center;text-align:center;
+  background:var(--grain),linear-gradient(139deg,#fffaee,#f4e4ca 74%,#ead3b9);
+  color:#5a1929;font:600 clamp(17px,calc(var(--size)*1.34/var(--letters)),56px)/1.06 Caveat,cursive;
+  padding:0 calc(var(--size)*.092) calc(var(--size)*.20);overflow-wrap:anywhere;z-index:1;pointer-events:none;transition:none;
+  transform:translate(-52%,-78%) rotate(-4deg);box-shadow:0 0 0 1px #c18a5140,0 4px 19px #3b0118a6;
+  border:0;outline:1px solid #ba8c5680;outline-offset:-8px;
+}
+#cover .zs-fall .cv-env::before,#cover .zs-fall .cv-env::after {display:none}
+#cover .zs-folder {
+  display:block;cursor:pointer;touch-action:manipulation;z-index:2;
+  -webkit-tap-highlight-color:transparent;
+}
+.zs-folder span {position:absolute;inset:0;display:block;border-radius:inherit}
+.zs-folder .zs-sides {
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+  background:var(--grain),linear-gradient(90deg,#a43147,#7b142b 49%,#670e25 50%,#92213b);
+}
+.zs-folder .zs-pocket {
+  clip-path:polygon(0 98%,48% 41%,52% 41%,100% 98%,100% 100%,0 100%);
+  background:var(--grain),linear-gradient(166deg,#c84050,#941735 57%,#65132c);
+}
+.zs-folder .zs-seal {
+  inset:31% auto auto 37%;width:26%;aspect-ratio:1;
+  background:url(/img/mohur-kicik.webp) center/contain no-repeat;
+  transform:rotate(10deg);filter:drop-shadow(0 4px 4px #37051758);
+}
+.zs-fall::before {
+  content:"";position:absolute;top:53%;left:50%;width:var(--size);height:calc(var(--size)*1.10);
+  clip-path:polygon(0 38%,49% 0,51% 0,100% 38%,100% 100%,0 100%);
+  background:var(--grain),linear-gradient(166deg,#ad414d,#64132c 39%,#43071e 40%,#851533);
+  transform:translate(-50%,-69%) rotate(-4deg);
+}
+.zs-fall::after {
+  content:"";position:absolute;top:53%;left:50%;width:var(--size);height:calc(var(--size)*.68);
+  box-shadow:0 32px 33px -12px #0b0007bc;transform:translate(-50%,-50%) rotate(-4deg);
+}
+#cover:has(.zs-fall) .cv-top,#cover:has(.zs-fall) .cv-bot {z-index:3}
+#cover:has(.zs-fall) .cv-top {text-shadow:0 1px 6px #3b0512}
+#cover:has(.zs-fall) .cv-ses {color:#ffead3;opacity:1}
+#cover.go .zs-fall {opacity:0;transition:opacity .69s .46s}
+#cover.go .zs-folder,#cover.go .zs-fall::before,#cover.go .zs-fall::after {
+  translate:0 calc(var(--size)*.27);transition:translate 1s cubic-bezier(.3,.1,.32,1);
+}
+#cover.go .zs-fall .cv-env {
+  transform:translate(-50%,-89%) rotate(1deg) scale(1.05);transition:transform .94s cubic-bezier(.26,.75,.27,1);
+}
+#cover.go .zs-folder .zs-seal {transform:rotate(-14deg) scale(.75);transition:transform .62s}
+@media(max-height:580px) {
+  #cover .zs-fall {--size:min(82vw,44vh)}
+}
+/* The first actual album photograph becomes a bookmark after the seal opens. */
+#story .zs-first {padding:clamp(50px,8vh,92px) 0 clamp(68px,10vh,106px)}
+#story .zs-first .ch-h {margin-bottom:clamp(8px,1.7vh,18px)}
+#story .zs-first .name {font-size:clamp(54px,min(19vw,10vh),104px);line-height:1.13;overflow-wrap:anywhere}
+.zs-strip {
+  display:grid;place-items:center;position:relative;perspective:950px;
+  margin:clamp(16px,3vh,30px) 0 8px;
+}
+#cover:not(.gone) ~ #story .zs-strip {visibility:hidden}
+#cover:not(.go) ~ #story button {visibility:hidden}
+#cover.go .btn-seal {visibility:hidden}
+#story .zs-first .hint {bottom:12px}
+.zs-strip button {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.zs-strip .zs-print {
+  width:clamp(138px,min(59vw,31vh),300px);padding:9px 9px 13px;position:relative;
+  display:grid;gap:8px;place-items:center;border-radius:2px;border:none;
+  background:#fffdf5;box-shadow:0 2px 3px #1b09071f,4px 12px 16px #25090325;
+  color:#51212c;transform:rotate(-4deg);font:600 clamp(20px,3vh,26px)/1.15 Caveat,cursive;
+}
+.zs-print img {display:block;inline-size:100%;aspect-ratio:1.26;object-fit:cover;min-width:0;height:auto}
+.zs-print::before {
+  content:"";position:absolute;top:-10px;left:32%;width:36%;height:24px;transform:rotate(7deg);
+  background:repeating-linear-gradient(86deg,#eddab580,#e8c58b91 2px),#e5d2a875
+}
+.zs-strip .zs-read {
+  display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-top:20px;padding:4px 9px;
+  background:none;border:none;border-radius:5px;color:#70213a;
+  font:600 15px/1.3 system-ui,sans-serif;text-decoration:underline;text-decoration-color:#9a5e6d;text-underline-offset:5px;
+}
+.zs-read::before {content:"";width:32px;height:32px;background:url(/img/mohur-kicik.webp) center/contain no-repeat}
+#cover .btn-seal:focus-visible,.zs-strip button:focus-visible {
+  outline:3px solid #933151;outline-offset:4px;box-shadow:0 0 0 4px #fff4d3;
+}
+@media(max-height:620px) {
+  #story .zs-first {padding:48px 0 76px}
+  #story .zs-first .ch-h {gap:5px}
+  #story .zs-first .name {font-size:clamp(38px,9.5vh,57px)}
+  #story .zs-first .ch-h .n {width:34px;height:34px}
+  .zs-strip {margin-top:13px}
+  .zs-strip .zs-read {margin-top:10px}
+}
+@media(max-height:480px) and (min-aspect-ratio:5/4) {
+  #cover .zs-fall {--size:min(37vw,49vh);width:100%;padding:0}
+  #cover .zs-fall .cv-env {padding-bottom:calc(var(--size)*.19);font-size:clamp(14px,calc(var(--size)*1.31/var(--letters)),31px)}
+  #cover .zs-fall :is(.zs-folder,.cv-env),#cover .zs-fall::before,#cover .zs-fall::after {left:25%;top:56%}
+  #cover:has(.zs-fall) :is(.cv-top,.cv-bot) {width:50%;left:50%;padding:0 8px}
+  #cover:has(.zs-fall) .cv-top {top:15%}
+  #cover:has(.zs-fall) .cv-bot {bottom:18%}
+  #story .zs-first {padding:30px 0 72px}
+  #story .zs-first .name {width:46%;margin-right:54%}
+  #story .zs-first .ch-h {margin-left:0;margin-right:54%}
+  #story .zs-strip {position:absolute;right:1%;top:47%;transform:translateY(-50%);margin:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+  body:not(:has(#cover:not(.gone))) .zs-print {animation:zs-unfold 1.35s cubic-bezier(.18,.7,.23,1) backwards}
+  .zs-print {transition:transform .5s ease}
+  .zs-print:is(:hover,:focus-visible) {transform:translateY(-4px) rotate(-1deg)}
+  @keyframes zs-unfold {
+    from {opacity:0;transform:rotateX(-32deg) rotateZ(9deg) translateY(25%)}
+    70% {opacity:1;transform:rotateX(2deg) rotateZ(-6deg)}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #cover .zs-fall,#cover .zs-fall *,#cover .zs-fall::before,#cover .zs-fall::after {animation:none!important;transition:none!important}
+}
