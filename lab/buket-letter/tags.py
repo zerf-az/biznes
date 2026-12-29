@@ -12,7 +12,7 @@ from reportlab.lib.utils import simpleSplit
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 base='https://zerf.store/numune/buket/'
-samples=[('az','Nərgiz',base,'Sənin üçün','Kameranı QR-koda tut','Buketi yığ'),
+samples=[('az','Nərgiz',base+'#dil=az','Sənin üçün','Kameranı QR-koda tut','Buketi yığ'),
  ('ru','Leyla',base+'#ad=Leyla&dil=ru','Для тебя','Наведи камеру на код','Собрать букет'),
  ('en','Aylin',base+'#ad=Aylin&dil=en','For you','Scan with your camera','Gather the bouquet')]
 burg='#771932'
@@ -36,7 +36,7 @@ def tags(out):
    for Y,dy in [(0,-1),(95,1)]:
     doc.line((X+dx)*mm,Y*mm,(X+dx*3)*mm,Y*mm)
     doc.line(X*mm,(Y+dy)*mm,X*mm,(Y+dy*3)*mm)
-  for h,s,size,font in [(85,'Zərf   ·   DEMO   /   '+lang.upper(),8,'bold'),(73,title,17,'serif'),(66,cmd,8.8,'body'),(14,name+'   ·   DEMO',9,'bold'),(8,'zerf.store/numune/buket/',7,'body')]:
+  for h,s,size,font in [(85,'Zərf   ·   DEMO   /   '+lang.upper(),8,'bold'),(73,title,17,'serif'),(66,cmd,8.8,'body'),(14,name+'   ·   DEMO',9,'bold'),(8,url.removeprefix('https://'),6.4,'body')]:
    line(32.5,h,s,size,font,burg,True)
   qr=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_H,border=6)
   qr.add_data(url);qr.make(fit=True);a=qr.get_matrix()
@@ -56,7 +56,7 @@ def tags(out):
  line(94,104,'03    EN     /     Gather the bouquet',10,'bold',burg)
  wrap(94,93,96,'Сначала виден отправитель. Нажми кнопку сборки. Сверь имя с биркой, затем коснись цветка, чтобы прочитать записку.',10)
  wrap(94,67,96,'Печать A4, масштаб 100 %. После обрезки 65 × 95 мм. Сверь линейку и проверь на двух телефонах. Не закрывай код лентой.',10)
- wrap(94,41,96,'Не выдавать с покупкой. Если сканирование не удалось, нажми на бирку в PDF. Адрес внизу открывает базовый пример AZ.',9.4)
+ wrap(94,41,96,'Не выдавать с покупкой. Если сканирование не удалось, нажми на бирку в PDF. Внизу каждой бирки указан её адрес.',9.4)
  doc.line(94*mm,16*mm,144*mm,16*mm)
  for k in range(6):doc.line((94+10*k)*mm,16*mm,(94+10*k)*mm,18*mm)
  line(148,15,'50 мм',8)
@@ -86,7 +86,7 @@ def verify(out):
   b=a.webkit.launch(executable_path=os.getenv('WK'))
   rows=[]
   for l,name,url,_,_,button in samples:
-   p=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',locale=l)
+   p=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',locale='en-US')
    p.context.route('**/*',lambda r:r.continue_() if r.request.method=='GET' and (r.request.url.startswith('blob:') or r.request.url.split('#')[0]==base) else r.abort())
    response=p.goto(url,wait_until='domcontentloaded')
    p.locator('.gate-btn').wait_for()
@@ -94,7 +94,7 @@ def verify(out):
    tx=p.locator('body').inner_text()
    assert response.status==200 and p.locator('html').get_attribute('lang')==l and name in tx and button in tx
    p.screenshot(path=out/('public-'+l+'.png'))
-   rows.append(dict(target=url,http=response.status,lang=l,recipient=name,button=button,engine=b.version))
+   rows.append(dict(browserLocale=p.evaluate('navigator.language'),target=url,http=response.status,lang=l,recipient=name,button=button,engine=b.version))
    p.close()
   b.close()
   (out/'public.json').write_text(json.dumps(rows,ensure_ascii=False,indent=1))

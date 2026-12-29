@@ -8,7 +8,7 @@ with sync_playwright() as a:
  b=a.webkit.launch(executable_path=os.getenv('WK'))
  for r in json.load(open('doc/public.json')):
   l=r['lang']
-  p=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',locale=l)
+  p=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',locale='en-US')
   denied=[]
   def safe(route):
    u=route.request.url
