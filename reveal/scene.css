@@ -85,7 +85,8 @@
   .zr-hint {display:none}
 }
 /* Keep Tab on visible actions. The native .go state owns the handoff. */
-body:has(#gate:not(.go)) > :is(.bq-hint,.bq-kart,#mute,.flat,.cue),
+body:has(#gate:not(.go)) > :is(.bq-hint,.bq-kart,#mute,.cue),
+body:has(#gate[data-zr]:not(.go)) > .flat,
 #gate.go :is(.gate-btn,.gate-ses),
 .bq-hint:not(.on) button,.cue:not(.on) button,.cue.wish button,
 .bq-head.away ~ .flat button {visibility:hidden}
@@ -102,7 +103,7 @@ body:has(#gate) button:focus-visible {outline:3px solid #006eb3;outline-offset:3
 .bq-hint:not(.on) ~ .bq-kart:not(.on) {visibility:hidden}
 @media (prefers-reduced-motion: reduce) {
   #gate[data-zr], #gate[data-zr] *, #gate[data-zr] ::before, #gate[data-zr] ::after,
-  #gate[data-zr]::before, .bq-kart,.bq-hint,.bq-word,.flat * {animation:none!important;transition:none!important}
+  #gate[data-zr]::before, .bq-kart,.bq-hint,.bq-word {animation:none!important;transition:none!important}
 }
 [data-zr=wish] .zr-art span::after {
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -115,3 +116,28 @@ body:has(#gate) button:focus-visible {outline:3px solid #006eb3;outline-offset:3
   [data-zr=wish].go .zr-art span::after {opacity:1;transition:opacity .3s}
 }
 @keyframes zr-light {0%,100% {opacity:0} 46% {opacity:1}}
+/* In short editor frames keep the hints off the seal and both actions in reach. */
+@media (max-height:710px) {
+  .bq-hint.on {
+    bottom:calc(53px + env(safe-area-inset-bottom))!important;
+    text-align:right; padding:0 calc(50% + 4px) 0 3px; box-sizing:border-box;
+    display:flex;justify-content:flex-end;align-items:center;gap:4px;
+  }
+  .bq-hint.on p {
+    position:absolute;bottom:100%;left:0;right:0;text-align:center;
+    font-size:clamp(15px,4.5vw,19px);margin:0 0 6px;
+  }
+  .bq-hint.on .bq-cnt {white-space:nowrap; font-size:12px; margin:0}
+  .bq-hint.on .next-flower,.bq-hint.on ~ .bq-kart {
+    padding:0 9px; font-size:clamp(11px,3.25vw,14px);
+    min-width:0;white-space:normal;line-height:1.2;height:46px;max-width:calc(50vw - 14px);
+  }
+  .bq-hint.on ~ .bq-kart {left:calc(50% + 4px);transform:none; bottom:calc(53px + env(safe-area-inset-bottom))}
+  body:not(:has(#zerf-imza)) :is(.bq-hint.on,.bq-hint.on ~ .bq-kart) {bottom:18px!important}
+}
+/* The animated cake rises behind this line in short WebGL previews. */
+.cue.on .cue-t {
+  width:fit-content;max-width:94vw;box-sizing:border-box;
+  margin-inline:auto;padding:4px 13px;color:#fff7e9;
+  background:#211319ed;border-radius:14px;text-wrap:balance;
+}

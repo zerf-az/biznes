@@ -46,6 +46,26 @@
   const word = document.querySelector('.bq-word');
   if (word) word.setAttribute('role', 'status');
 
+  // Keyboard entry should continue at the newly revealed controls, not at the
+  // sample badge. If the visitor moves away, do not take focus back.
+  start.addEventListener('click', event => {
+    if (event.detail || document.activeElement !== start) return;
+    const panel = document.querySelector(flower ? '.bq-hint' : '.cue');
+    const action = panel?.querySelector(flower ? '.next-flower' : '.blow-all');
+    if (!action) return;
+    const ready = () => {
+      if (!panel.matches('.on:not(.wish)') || !action.textContent.trim()) return;
+      changes.disconnect();
+      if (document.activeElement === start || document.activeElement === document.body) {
+        action.focus({preventScroll: true});
+      }
+    };
+    const changes = new MutationObserver(ready);
+    changes.observe(panel, {attributes:true, attributeFilter:['class'], childList:true, subtree:true});
+    ready();
+    setTimeout(() => changes.disconnect(), 12000);
+  }, {once:true});
+
   function present() {
     if (!gate.isConnected || gate.classList.contains('go') || !style.sheet) return;
     if (!start.id) start.id = 'zr-open';
