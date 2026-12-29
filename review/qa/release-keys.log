@@ -1,0 +1,13 @@
+buket 360 gate-btn
+next next-flower
+tab bq-kart
+buket 320 gate-btn
+next next-flower
+tab bq-kart
+axe buket []
+buket 390 gate-btn
+next next-flower
+tab bq-kart
+axe ad-gunu []
+ad-gunu 1440 gate-btn
+next blow-all

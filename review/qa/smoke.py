@@ -5,7 +5,7 @@ import os,sys,json
 host=sys.argv[1]
 live=host.startswith('https://')
 with sync_playwright() as a:
- b=a.webkit.launch(executable_path=os.getenv('WEBKIT_PATH')) if live else a.chromium.launch(executable_path='/usr/bin/chromium',args=['--disable-gpu','--disable-software-rasterizer'])
+ b=a.webkit.launch(executable_path=os.getenv('WEBKIT_PATH')) if live and os.getenv('ENGINE')!='chromium' else a.chromium.launch(executable_path='/usr/bin/chromium',args=['--disable-gpu','--disable-software-rasterizer'])
  for n,l,nm,param in [('buket','az','Nərgiz','dil=az'),('buket','ru','Leyla','ad=Leyla&dil=ru'),('buket','en','Aylin','ad=Aylin&dil=en'),('ad-gunu','az','Günel','dil=az')]:
   p=b.new_page(viewport={'width':390,'height':844},locale='en-US',has_touch=True,is_mobile=True,reduced_motion='reduce')
   errors=[]

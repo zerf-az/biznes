@@ -1,0 +1,10 @@
+{"test": "bu4061cru390x844", "errors": [], "hold": ["за терпение", "1"], "hit": [true, true, true, true, true, true, true, true, true], "veil": "0", "positions": [791, 791], "stage": ["rose", false, 0]}
+{"test": "ad4061cru390x844", "errors": [], "flames": 12, "veil": "0", "stage": ["wish", false, 0]}
+{"test": "bu4061cru360x599", "errors": [], "hold": ["за терпение", "1"], "hit": [true, true, true, true, true, true, true, true, true], "veil": "0", "positions": [546, 546], "stage": ["rose", false, 0]}
+{"test": "ad4061cru360x599", "errors": [], "flames": 12, "veil": "0", "stage": ["wish", false, 0]}
+{"test": "bu4061cru320x458", "errors": [], "hold": ["за терпение", "1"], "hit": [true, true, true, true, true, true, true, true, true], "veil": "0", "positions": [405, 405], "stage": ["rose", false, 0]}
+{"test": "ad4061cru320x458", "errors": [], "flames": 12, "veil": "0", "stage": ["wish", false, 0]}
+{"test": "bu4061cru740x360", "errors": [], "hold": ["за терпение", "1"], "hit": [true, true, true, true, true, true, true, true, true], "veil": "0", "positions": [272, 216], "stage": ["rose", false, 0]}
+{"test": "ad4061cru740x360", "errors": [], "flames": 12, "veil": "0", "stage": ["wish", false, 0]}
+{"test": "bu4061cru1440x900", "errors": [], "hold": ["за терпение", "1"], "hit": [true, true, true, true, true, true, true, true, true], "veil": "0", "positions": [847, 847], "stage": ["rose", false, 0]}
+{"test": "ad4061cru1440x900", "errors": [], "flames": 12, "veil": "0", "stage": ["wish", false, 0]}
