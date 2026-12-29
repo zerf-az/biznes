@@ -27,7 +27,7 @@ with sync_playwright() as a:
   e=p.locator('.gate-btn:visible,.btn-seal:visible').first
   if e.count():
    try:e.tap(timeout=1600);p.wait_for_timeout(1130)
-   except:pass
+   except Exception as error:data['openingError']=str(error)[:150]
   p.screenshot(path=f'shots/{n}-b.jpg',quality=87)
   data['http']=status[n].result()
   print(n,data['http'],data['buttons'][:3],flush=True)

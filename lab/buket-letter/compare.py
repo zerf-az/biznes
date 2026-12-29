@@ -3,6 +3,7 @@ from check import *
 import time
 def compare(b,l):
  p,diag=page(b,390,l)
+ p.set_default_timeout(60000)
  p.goto(home+'?s=tea&l='+l)
  lines=p.evaluate('moments.tea[lang].slice(1)')
  p.goto(base+('/' if l=='az' else '/'+l+'/'))
@@ -47,7 +48,12 @@ def compare(b,l):
  messages=[msg for u in links for msg in parse_qs(urlsplit(u).query).get('text',[]) if 'Nərgiz' in msg]
  result=dict(lang=l,originalVisible=seen,explicitTransfer=[t in copied for t in lines],reviewUpdated='QA 30' in review.inner_text(),linkUpdated=bool(messages) and all('QA 30' in x and lines[0] not in x for x in messages),diagnostics=diag)
  p.goto(home+'?s=tea&l='+l)
+ p.evaluate('document.fonts.ready')
+ snap(p,l+'-new-cover')
  p.locator('#unseal').tap()
+ p.wait_for_function('document.querySelector("#memory").naturalWidth>0')
+ p.wait_for_timeout(500)
+ snap(p,l+'-new-1')
  result['newFirstTap']=[t in p.locator('#letter').inner_text() for t in lines]
  p.context.close()
  print(result,flush=True)
@@ -76,7 +82,7 @@ def slow(b):
    print(row,flush=True)
    with open(out/'slow.jsonl','a') as f:f.write(json.dumps(row)+'\n')
 with sync_playwright() as a:
- b=a.chromium.launch(executable_path='/usr/bin/chromium',args=['--disable-gpu','--disable-software-rasterizer'])
+ b=a.webkit.launch(executable_path=os.getenv('WK')) if os.getenv('WK') else a.chromium.launch(executable_path='/usr/bin/chromium',args=['--disable-gpu','--disable-software-rasterizer'])
  for x in sys.argv[1:]:
   if x=='slow':slow(b)
   else:compare(b,x)

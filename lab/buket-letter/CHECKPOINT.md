@@ -13,3 +13,11 @@ The prototype is isolated under lab/buket-letter/. Reuse the original assets rel
 Buket uses the existing three 32-character slots. No shared state or automatic transfer to the shop. A deliberate clipboard action can copy lines for manual entry. The order tests re-enter the same fictional strings into the original editor, never send a message. The photograph, setting and signature are illustrative. They are not part of the price promise. This repository contains no source build project for integrating a new recipient mode or the gift issuance service.
 
 Private QA outputs in /workspace/scratch/buket. See README.md for commands and integration criteria. No release or branch push.
+
+## Verified handoff
+
+- Private interactive path /buket-letter/?s=tea&l=az. Three editable stories in three languages. Separate owner proof /buket-letter/demo-ee379ad3888c/ is synthetic and signed-out status 401 is expected. The existing Zərf private preview service was reused. No public Git or live deployment.
+- 24 Chromium/WebKit viewport and language combinations. Native order check passed for three languages in Chromium and AZ in WebKit with identical strings, no send. One early immediate transfer check on AZ showed the sealed form without copied text. Three later instrumented attempts at 0/250/1300 ms selected the right control. Unresolved timing risk, no assurance of a fix. No changes to the native form.
+- Three public tag URLs verified on zerf.store in Linux WebKit through the first flower with remote music blocked. Three links and 48 digital reads matched. No physical print, phone, screen reader, Safari, protected issuance or sales verified.
+- Review /workspace/scratch/buket/doc/Zerf-Buket-review.pdf. Shop sheet Buket-QR.pdf only. QA and portable patch in Zerf-Buket-QA.zip. Open /workspace/scratch/buket/doc/Zerf-Buket.html for the single-file fallback. The final commit contains only the lab folder. Check git diff c246bd7..HEAD. Recover the lab with the included patch on a clean isolated branch of that base.
+- Next decision: compare recall and gift preference in a small paired test, then check one approved synthetic handoff on paper before outreach. No mail setup, campaigns, pricing or real recipients involved.
