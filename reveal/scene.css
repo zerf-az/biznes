@@ -14,7 +14,7 @@
 }
 #gate[data-zr]::before {
   content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);
-  transition:opacity .88s .12s ease;
+  transition:opacity 1.04s .14s ease;
 }
 #gate[data-zr].go::before {opacity:0}
 #gate[data-zr] :is(.gate-top,.gate-bot) {
@@ -55,12 +55,13 @@
 [data-zr=rose] .zr-art img:last-child {filter:drop-shadow(0 12px 10px #38051155);transform:scale(1)}
 [data-zr=wish] .zr-art img:last-child {transform:scale(1)}
 #gate.go .zr-art {pointer-events:none}
-#gate.go .zr-art :is(img,span) {opacity:0;transition:transform .93s var(--ease),opacity .54s .22s ease}
+#gate.go .zr-art span {opacity:0;transition:opacity .62s .24s ease}
+#gate.go .zr-art img {opacity:0;transition:transform 1.14s var(--ease),opacity .72s .18s ease}
+#gate.go[data-zr=rose] .zr-art img:last-child {transform:translateY(-5%) rotate(14deg) scale(1.12)}
+#gate.go[data-zr=rose] .zr-art img:first-child {transform:translateY(7%) rotate(-12deg) scale(1.12)}
+#gate.go[data-zr=wish] .zr-art img:first-child {transform:translateY(23%) scale(.93)}
+#gate.go[data-zr=wish] .zr-art img:last-child {transform:translateY(-58%) rotate(-12deg)}
 #gate.go .zr-art::before,#gate.go .zr-art::after {opacity:0;transition:opacity .56s}
-#gate.go[data-zr=rose] .zr-art img:first-child {transform:rotate(-28deg) scale(1.28)}
-#gate.go[data-zr=rose] .zr-art img:last-child {transform:scale(1.5) rotate(18deg)}
-#gate.go[data-zr=wish] .zr-art img:first-child {transform:translateY(28%) scale(.95)}
-#gate.go[data-zr=wish] .zr-art img:last-child {transform:translateY(-46%) rotateZ(-14deg) scale(1.06)}
 @media (prefers-reduced-motion:no-preference) {
   [data-zr=rose]:not(.go) .zr-art img:first-child {animation:zr-leaves 2.2s var(--ease)}
   [data-zr=rose]:not(.go) .zr-art img:last-child {animation:zr-bloom 3.6s var(--ease)}
@@ -86,17 +87,10 @@
 }
 /* Keep Tab on visible actions. The native .go state owns the handoff. */
 body:has(#gate:not(.go)) > :is(.bq-hint,.bq-kart,#mute,.cue),
-body:has(#gate[data-zr]:not(.go)) > .flat,
 #gate.go :is(.gate-btn,.gate-ses),
 .bq-hint:not(.on) button,.cue:not(.on) button,.cue.wish button,
 .bq-head.away ~ .flat button {visibility:hidden}
 body:has(#gate) button:focus-visible {outline:3px solid #006eb3;outline-offset:3px;box-shadow:0 0 0 3px white}
-.bq-hint.on {bottom:calc(113px + env(safe-area-inset-bottom))}
-.bq-hint.on ~ .bq-kart {
-  opacity:1; pointer-events:auto;transform:translateX(-50%);
-  bottom:calc(54px + env(safe-area-inset-bottom)); height:48px;
-  width:max-content; max-width:92vw; margin:0;white-space:nowrap;
-}
 .bq-hint.on ~ .bq-kart:not(.on) {
   color:#7c1f34; background:#fff9ed;border:1px solid #af7e70;box-shadow:none;
 }
@@ -117,24 +111,25 @@ body:has(#gate) button:focus-visible {outline:3px solid #006eb3;outline-offset:3
 }
 @keyframes zr-light {0%,100% {opacity:0} 46% {opacity:1}}
 /* Offer the flower and the card together. Allow space for the sample badge. */
-@media (min-width:1px) {
-  .bq-hint.on {
-    bottom:calc(53px + env(safe-area-inset-bottom))!important;
-    text-align:right; padding:0 calc(50% + 6px) 0 3px; box-sizing:border-box;
-    display:flex;justify-content:flex-end;align-items:center;gap:7px;
-  }
-  .bq-hint.on p {
-    position:absolute;bottom:100%;left:0;right:0;text-align:center;
-    font-size:clamp(16px,4.65vw,21px);margin:0 0 10px;line-height:1.2;
-  }
-  .bq-hint.on .bq-cnt {white-space:nowrap; font-size:12px; margin:0}
-  .bq-hint.on .next-flower,.bq-hint.on ~ .bq-kart {
-    padding:0 clamp(8px,2.8vw,18px); font-size:clamp(11.5px,3.45vw,15px);
-    min-width:0;white-space:normal;line-height:1.2;height:46px;max-width:calc(50vw - 14px);
-  }
-  .bq-hint.on ~ .bq-kart {left:calc(50% + 4px);transform:none; bottom:calc(53px + env(safe-area-inset-bottom))}
-  body:not(:has(#zerf-imza)) :is(.bq-hint.on,.bq-hint.on ~ .bq-kart) {bottom:18px!important}
+.bq-hint.on {
+  bottom:calc(53px + env(safe-area-inset-bottom))!important;
+  text-align:right; padding:0 calc(50% + 6px) 0 3px; box-sizing:border-box;
+  display:flex;justify-content:flex-end;align-items:center;gap:7px;
 }
+.bq-hint.on p {
+  position:absolute;bottom:100%;left:0;right:0;text-align:center;
+  font-size:clamp(16px,4.65vw,21px);margin:0 0 10px;line-height:1.2;
+}
+.bq-hint.on .bq-cnt {white-space:nowrap; font-size:12px; margin:0}
+.bq-hint.on .next-flower,.bq-hint.on ~ .bq-kart {
+  padding:0 clamp(8px,2.8vw,18px); font-size:clamp(11.5px,3.45vw,15px);
+  min-width:0;white-space:normal;line-height:1.2;height:46px;max-width:calc(50vw - 14px);
+}
+.bq-hint.on ~ .bq-kart {
+  left:calc(50% + 4px);bottom:calc(53px + env(safe-area-inset-bottom));
+  opacity:1;pointer-events:auto;transform:none;width:max-content;margin:0;
+}
+body:not(:has(#zerf-imza)) :is(.bq-hint.on,.bq-hint.on ~ .bq-kart) {bottom:18px!important}
 /* The animated cake rises behind this line in short WebGL previews. */
 .cue.on .cue-t {
   width:fit-content;max-width:94vw;box-sizing:border-box;
@@ -143,13 +138,6 @@ body:has(#gate) button:focus-visible {outline:3px solid #006eb3;outline-offset:3
 }
 
 /* The lid and the rose give way to the gift on the same pool of light. */
-#gate.go[data-zr]::before {transition:opacity 1.04s .14s ease}
-#gate.go .zr-art span {transition:opacity .62s .24s ease}
-#gate.go .zr-art img {transition:transform 1.14s var(--ease),opacity .72s .18s ease}
-#gate.go[data-zr=rose] .zr-art img:last-child {transform:translateY(-5%) rotate(14deg) scale(1.12)}
-#gate.go[data-zr=rose] .zr-art img:first-child {transform:translateY(7%) rotate(-12deg) scale(1.12)}
-#gate.go[data-zr=wish] .zr-art img:first-child {transform:translateY(23%) scale(.93)}
-#gate.go[data-zr=wish] .zr-art img:last-child {transform:translateY(-58%) rotate(-12deg)}
 .flat[data-zr-pending] {visibility:hidden}
 .flat[data-zr-stage] {
   --zr-cubic:cubic-bezier(.21,.74,.21,1);
@@ -188,8 +176,8 @@ body:has(#zerf-imza) .flat[data-zr-stage] {--zr-apron:calc(54px + env(safe-area-
 [data-zr-stage=rose] .f-fl.open::before {
   transform:rotate(calc(var(--tilt) + 14deg)) scale(1.09);
 }
-[data-zr-stage=rose] .f-fl.open {z-index:1}
-[data-zr-stage=rose] .f-fl:focus-visible {z-index:3}
+[data-zr-stage=rose] .bunch .f-fl.open {z-index:2}
+[data-zr-stage=rose] .bunch .f-fl:focus-visible {z-index:3}
 [data-zr-stage=rose] .f-fl:active::before {transform:rotate(var(--tilt)) scale(.88)}
 [data-zr-stage=rose] .f-fl::after {
   content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;pointer-events:none;
@@ -202,7 +190,7 @@ body:has(#zerf-imza) .flat[data-zr-stage] {--zr-apron:calc(54px + env(safe-area-
 [data-zr-stage=rose] .f-fl:nth-of-type(1) {--x:37%;--y:24%;--size:33%;--tilt:-22deg;--bloom:0 0;--i:1}
 [data-zr-stage=rose] .f-fl:nth-of-type(2) {--x:63%;--y:24%;--size:33%;--tilt:22deg;--bloom:100% 0;--i:2}
 [data-zr-stage=rose] .f-fl:nth-of-type(3) {--x:21%;--y:41%;--size:29%;--tilt:-41deg;--bloom:0 100%;--i:3}
-[data-zr-stage=rose] .f-fl:nth-of-type(4) {--x:50%;--y:39%;--size:30%;--tilt:4deg;--bloom:100% 100%;--i:0}
+[data-zr-stage=rose] .f-fl:nth-of-type(4) {z-index:1;--x:50%;--y:40%;--size:31%;--tilt:4deg;--bloom:100% 100%;--i:0}
 [data-zr-stage=rose] .f-fl:nth-of-type(5) {--x:79%;--y:41%;--size:29%;--tilt:44deg;--bloom:0 0;--i:4}
 [data-zr-stage=rose] .f-fl:nth-of-type(6) {--x:35%;--y:56%;--size:30%;--tilt:-21deg;--bloom:100% 0;--i:5}
 [data-zr-stage=rose] .f-fl:nth-of-type(7) {--x:64%;--y:55%;--size:31%;--tilt:12deg;--bloom:0 100%;--i:6}
@@ -328,7 +316,8 @@ body:has([data-zr-stage=wish]) .blow-all {
   background:#ffdea0;color:#251908;border:1px solid #f9da95;
 }
 body:has([data-zr-stage=wish]) .cue-mic {background:#192d47}
-body:has([data-zr-stage=wish]) .hb.on.away:not(.pop) {
+body:has([data-zr-stage=wish]) .hb.on.away:not(.pop),
+body:has(.hb):not(:has(.yas.on,.ax.on)) .hb.on.away.pop {
   opacity:1;transform:none;
 }
 @media(max-height:680px) {
@@ -340,14 +329,11 @@ body:has([data-zr-stage=wish]) .hb.on.away:not(.pop) {
   body:has([data-zr-stage=wish]) .cue {bottom:50px}
   body:has([data-zr-stage=wish]):not(:has(#zerf-imza)) .cue {bottom:14px}
 }
-/* Hold the wish in the gap below the cake; its hidden controls must not reserve space. */
+/* Keep the wish below the cake without reserving space for hidden controls. */
 body:has([data-zr-stage=wish]) .cue.on.wish {
   bottom:calc(11vh + env(safe-area-inset-bottom));pointer-events:none;
 }
 body:has([data-zr-stage=wish]) .cue.wish button {position:absolute}
-[data-zr-stage=rose] .f-fl:nth-of-type(4) {z-index:1;--y:40%;--size:31%}
-[data-zr-stage=rose] .bunch .f-fl.open {z-index:2}
-[data-zr-stage=rose] .bunch .f-fl:focus-visible {z-index:3}
 @media(max-height:600px) {
   body:has([data-zr-stage=wish]) .cue .cue-t {font-size:clamp(18px,4.3vh,26px);line-height:1.1}
   body:has([data-zr-stage=wish]) .hb-name {font-size:clamp(32px,8.5vh,48px)}
