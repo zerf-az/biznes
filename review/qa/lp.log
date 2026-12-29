@@ -1,0 +1,6 @@
+https://zerf.store/ru/ 200 726c8cbb9046 [('/salon/choice.css', 200), ('/salon/choice.js', 200)]
+{'case': 'live-ru-390', 'js': [], 'http': [], 'blocked': [], 'console': ['Viewport argument key "interactive-widget" not recognized and ignored.']} [('/salon/choice.css', 200), ('/salon/choice.js', 200)] ['ru', True, True, 3, ['5 ₼', '10 ₼', '17 ₼'], ['sade', 'sekilli', 'hekaye'], 1]
+https://zerf.store/ 200 61d6fdb667bd [('/salon/choice.css', 200), ('/salon/choice.js', 200)]
+{'case': 'live-az-390', 'js': [], 'http': [], 'blocked': [], 'console': ['Viewport argument key "interactive-widget" not recognized and ignored.']} [('/salon/choice.css', 200), ('/salon/choice.js', 200)] ['az', True, True, 3, ['5 ₼', '10 ₼', '17 ₼'], ['sade', 'sekilli', 'hekaye'], 1]
+https://zerf.store/en/ 200 2f27d837fe65 [('/salon/choice.css', 200), ('/salon/choice.js', 200)]
+{'case': 'live-en-390', 'js': [], 'http': [], 'blocked': [], 'console': ['Viewport argument key "interactive-widget" not recognized and ignored.']} [('/salon/choice.css', 200), ('/salon/choice.js', 200)] ['en', True, True, 3, ['5 ₼', '10 ₼', '17 ₼'], ['sade', 'sekilli', 'hekaye'], 1]
