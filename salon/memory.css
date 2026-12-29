@@ -1,13 +1,13 @@
 /* A folded garnet wallet on the lightweight renderer. The WebGL canvas stays native. */
 #cover .zs-fall {
-  --size:min(84vw,55vh,520px);
+  --size:min(84vw,50vh,505px);
   --grain:repeating-linear-gradient(113deg,#fddbb303,transparent 3px,#18030c09 4px);
   background:radial-gradient(ellipse at 48% 39%,#702c37 0%,#401323 46%,#1f0813 85%);
   perspective:1350px;padding:0;isolation:isolate;
 }
 .zs-fall .cv-env,.zs-folder {
   position:absolute;width:var(--size);height:calc(var(--size)*.68);
-  top:47%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);
+  top:53%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);
   border-radius:5px;box-sizing:border-box;
 }
 #cover .zs-fall .cv-env {
@@ -39,13 +39,13 @@
   transform:rotate(10deg);filter:drop-shadow(0 4px 4px #37051758);
 }
 .zs-fall::before {
-  content:"";position:absolute;top:47%;left:50%;width:var(--size);height:calc(var(--size)*1.10);
+  content:"";position:absolute;top:53%;left:50%;width:var(--size);height:calc(var(--size)*1.10);
   clip-path:polygon(0 38%,49% 0,51% 0,100% 38%,100% 100%,0 100%);
   background:var(--grain),linear-gradient(166deg,#ad414d,#64132c 39%,#43071e 40%,#851533);
   transform:translate(-50%,-69%) rotate(-4deg);
 }
 .zs-fall::after {
-  content:"";position:absolute;top:47%;left:50%;width:var(--size);height:calc(var(--size)*.68);
+  content:"";position:absolute;top:53%;left:50%;width:var(--size);height:calc(var(--size)*.68);
   box-shadow:0 32px 33px -12px #0b0007bc;transform:translate(-50%,-50%) rotate(-4deg);
 }
 #cover:has(.zs-fall) .cv-top,#cover:has(.zs-fall) .cv-bot {z-index:3}
@@ -70,8 +70,8 @@
   display:grid;place-items:center;position:relative;perspective:950px;
   margin:clamp(16px,3vh,30px) 0 8px;
 }
-body:has(#cover:not(.gone)) .zs-strip {visibility:hidden}
-body:has(#cover:not(.go)) #story button {visibility:hidden}
+#cover:not(.gone) ~ #story .zs-strip {visibility:hidden}
+#cover:not(.go) ~ #story button {visibility:hidden}
 #cover.go .btn-seal {visibility:hidden}
 #story .zs-first .hint {bottom:12px}
 .zs-strip button {cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

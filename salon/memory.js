@@ -51,7 +51,8 @@
           heading.focus({preventScroll:true});
         }
         const top = section.getBoundingClientRect().top + scrollY;
-        window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        // Jump to a chapter directly. An animated scroll crosses other full-screen scenes.
+        window.scrollTo({top,behavior:'instant'});
       });
       strip.append(btn);
       return btn;
