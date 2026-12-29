@@ -3609,6 +3609,12 @@ aBzXpMNqGpV5C6p8Kv48l7NRmvLwMeO4Kcwe6R8Lo4ET+RoslrrbeSkNk/DhjCMhWGEVxORMOcttoHdN
       if (y) y.parentNode.removeChild(y);
       if (t) t.parentNode.removeChild(t);
       document.open(); document.write(h); document.close();
+      // Progressive presentation for the public story and in-page preview.
+      if (/^\/numune\/hekaye\/(index\.html)?$/.test(location.pathname)) {
+        var memory = document.createElement("script");
+        memory.src = "/salon/memory.js?v=1";
+        document.head.appendChild(memory);
+      }
     });
   }
   var Q = new URLSearchParams(location.search), H = new URLSearchParams(location.hash.replace(/^#/, "")), M = {};
