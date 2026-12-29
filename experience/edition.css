@@ -1,0 +1,94 @@
+#top.ed {
+ --ink:#163932;--wine:#972c38;--gold:#92643b;
+ background:#faf6ed;color:var(--ink);min-height:0;padding:0;
+}
+#top.ed::before,#top.ed::after,.ed .invitation>:not(.intro-copy),
+.ed .letter-art>:not(.inscription,.ed-open),.ed .inscription i,
+.ed .letter-art:before,.ed .letter-art:after,.ed-folded{display:none!important}
+.ed .letter-wrap{width:min(1180px,92%);margin:auto;padding:0}
+.ed .letter-nav{height:76px;border-color:#16393233;color:var(--ink)}
+.ed .letter-nav .wordmark,.ed .letter-nav nav>a,.ed .letter-actions>button,.ed .letter-actions>div>button{color:var(--ink);border-color:#16393255}
+.ed .letter-actions>a,.ed .letter-field button{background:#143e34;color:#fffdf4}
+.ed .letter-layout{display:grid;grid-template-columns:46% 50%;grid-template-rows:auto auto auto;gap:0 4%;padding:38px 0 32px;align-items:center;text-align:left;min-height:0}
+.ed .ed-heading,.ed .invitation,.ed .letter-tools{grid-column:1;position:relative;inset:auto;text-align:left;justify-self:stretch;width:100%;max-width:none;margin:0;padding:0}
+.ed .ed-heading{font:600 clamp(44px,4.6vw,74px)/.99 var(--serif);letter-spacing:-.05em;align-self:end;text-wrap:balance;color:var(--ink)}
+.ed .ed-heading em{display:block;color:var(--wine)}
+.ed .invitation{grid-row:2}
+.ed .intro-copy{font-size:17px;line-height:1.5;max-width:27em;margin:16px 0;color:#344e46;text-align:left;min-height:0}
+.ed .letter-art{
+ grid-column:2;grid-row:1/4;position:relative;inset:auto;isolation:isolate;width:100%;height:clamp(480px,41vw,560px);margin:0;max-width:none;
+ background:linear-gradient(15deg,#21120863,transparent 46%),url(/foto/gul.jpg) center 51%/cover;
+ border-radius:3px;transform:none!important;filter:none;box-shadow:inset 0 0 0 1px #0001;overflow:hidden;container-type:inline-size
+}
+.ed .letter-art[data-scene=cake]{background-image:linear-gradient(15deg,#21120866,transparent 50%),url(/foto/dilim.jpg)}
+.ed .letter-art[data-scene=story]{background-image:linear-gradient(15deg,#21120866,transparent 50%),url(/foto/bulvar.jpg)}
+.ed .letter-art .inscription{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;position:absolute;inset:auto 6% 9% auto;
+ width:49%;height:auto;min-height:31cqw;padding:4cqw 2.5cqw;
+ background:linear-gradient(125deg,#fffdf3,#f8e8d2);border:1.2cqw solid #fff9ef;outline:1px solid #b0885877;outline-offset:-1.6cqw;
+ transform:rotate(6deg);box-shadow:1px 8px 18px #190e0459;color:#371e15;text-align:center
+}
+.ed .inscription:before{content:"✦";color:#975c22;font:4cqw/1 Georgia,serif}
+.ed .letter-art .inscription strong{font:600 7.3cqw/1 Caveat,cursive!important;white-space:normal;overflow-wrap:anywhere;max-width:100%;color:var(--wine)}
+.ed .letter-art .inscription strong[data-long]{font-size:4.2cqw!important}
+.ed .letter-art .inscription span{font:500 clamp(13px,3.2cqw,19px)/1.15 var(--serif);color:#371e15;white-space:normal;max-width:100%}
+.ed .ed-open{position:absolute;left:5%;bottom:7%;background:#fffaf0;color:var(--ink);font-size:14px;font-weight:700;border-radius:30px;padding:11px 17px}
+.ed .letter-tools{grid-row:3;align-self:start}
+.ed .letter-tabs{justify-content:flex-start;gap:6px;margin:0 0 16px}
+.ed .letter-tabs button{border-color:#a5ada2;color:var(--ink);background:transparent;min-height:44px}
+.ed .letter-tabs button[aria-pressed=true]{background:#f3dece;color:#792433;border-color:#b37768}
+.ed .letter-field{border:1px solid #a5ada2;background:white;box-shadow:none}
+.ed .letter-field input{font-size:16px;color:var(--ink)}
+.ed .letter-field input::placeholder{color:#53685f}
+.ed .letter-terms,.ed .letter-terms a,.ed .ink-link,.ed .letter-terms span{color:#5b4036;justify-content:flex-start}
+.ed .letter-terms{margin:12px 0 0}
+.ed .ink-actions{justify-content:flex-start}
+.ed .ed-prices{border-block:1px solid #d4cdbe;display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}
+.ed-prices a{display:flex;justify-content:center;align-items:center;gap:16px;text-decoration:none;padding:0 12px;font-size:15px;line-height:1.35;color:#163932}
+.ed-prices a+a{border-left:1px solid #d4cdbe}
+.ed-prices b{font:600 36px/1.15 var(--serif);color:var(--wine);white-space:nowrap}
+.ed-prices a:hover span{text-decoration:underline}
+.ed-all{display:block;margin:auto;padding:18px;font-size:15px;font-weight:600}
+.ed-all:after{content:' +';color:var(--wine)}
+.ed-all[aria-expanded=true]:after{content:' −'}
+.ed :focus-visible{outline:3px solid #00685e;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .ed .inscription{animation:ed-in .55s ease-out both}
+ .ed .letter-art:hover .inscription{rotate:-3deg;transition:rotate .25s}
+ @keyframes ed-in{from{opacity:0;translate:0 14px}}
+}
+@media(max-width:940px){
+ .ed .letter-layout{display:flex;flex-direction:column;padding:18px 0;gap:14px}
+ .ed .letter-nav{height:62px}
+ .ed .ed-heading{font-size:clamp(33px,9.6vw,54px);text-align:center}
+ .ed .letter-wrap{width:min(92%,610px)}
+ .ed .invitation{order:3}
+ .ed .intro-copy{font-size:15px;text-align:center;margin:0 auto;line-height:1.35;max-width:32em}
+ .ed .letter-art{order:2;height:clamp(210px,64vw,375px)}
+ .ed .letter-tools{order:4}
+ .ed .letter-tabs{justify-content:center;margin:0 0 11px}
+ .ed .letter-tabs button{padding:0 10px;font-size:13px}
+ .ed .letter-terms,.ed .ink-actions{justify-content:center}
+ .ed .ed-prices{padding:14px 0}
+ .ed-prices a{flex-direction:column;text-align:center;justify-content:start;gap:3px;font-size:13px;padding:0 6px}
+ .ed-prices b{font-size:28px}
+}
+@media(max-width:370px){.ed .letter-tabs svg,.ed .letter-field>svg{display:none}.ed .letter-field button{font-size:13px;padding-inline:12px}.ed .letter-tabs button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){#top.ed *,#top.ed *::after,#top.ed *::before{animation:none!important;transition:none!important}}
+.ed .ink-actions .story-watch{color:#702633}
+.ed .letter-actions>button,.ed .ink-link{min-height:44px}
+.ed .letter-art .inscription:before{content:'✧';font-family:'DejaVu Sans',sans-serif;color:#945832}
+.ed .letter-art .inscription strong[data-long]{line-height:1.05!important}
+.ed .letter-terms svg{color:var(--wine)}
+.ed .ed-prices b{font-family:Georgia,'Noto Serif',serif;font-weight:400;font-size:clamp(23px,2.2vw,32px)}
+@media(min-width:941px){
+ .ed .letter-layout{grid-template-rows:1fr auto 1fr}
+ .ed .intro-copy{margin:24px 0}
+}
+@media(max-width:940px){
+ .ed .letter-terms{margin-top:3px}
+ .ed .letter-art .inscription{right:5%;bottom:9%;width:47%}
+}
+@media(max-width:370px){
+ .ed .ed-open{font-size:13px;padding:11px 14px}
+}
