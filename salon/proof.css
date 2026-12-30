@@ -1,0 +1,41 @@
+/* Keep the in-flow delivery links. While the buyer is deciding whether to
+   include the draft, avoid covering their form with a second floating send. */
+#sifaris:has(button.copy-details):has(.order-proof + a) .fixed.bottom-0:has(a[href^="https://wa.me/"]) {
+  display:none;
+}
+#sifaris button.copy-details {
+  display:block;
+  width:100%;
+  min-height:48px;
+  margin:12px 0;
+  padding:11px 13px;
+  text-align:center;
+  text-wrap:balance;
+  text-decoration:none;
+  font-weight:700;
+  background:#7b1e33;
+  color:#fff9ef;
+  border:1px solid #701a2e;
+  border-radius:12px;
+  box-shadow:inset 0 1px 0 #ffffff21,0 3px 7px #48142014;
+}
+#sifaris button.copy-details:active {background:#581426}
+#sifaris :is(.copy-details,.order-proof summary):focus-visible {
+  outline:3px solid #673047;
+  outline-offset:3px;
+}
+#sifaris .order-proof:has(.z-draft) {scroll-margin-block:18px 88px}
+#sifaris .order-proof[open]:has(.z-draft) {
+  border-color:#b99c78;
+  box-shadow:0 6px 24px #4b1f0e10;
+}
+#sifaris .order-proof .z-draft {
+  display:inline-block;
+  margin-inline-start:.35em;
+  padding:3px 9px;
+  border-radius:5px;
+  background:#f0e1c9;
+  color:#624322;
+  font:700 12px/1.4 Manrope, sans-serif;
+  vertical-align:middle;
+}
