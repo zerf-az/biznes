@@ -1,0 +1,73 @@
+/* The same rose greets the buyer on paper and the reader inside the gift. */
+.print {
+  background:radial-gradient(ellipse at 49% 44%,#fffef9,#fcf2df 80%,#ead9bf);
+  transform:rotate(-3.5deg);
+  color:#552534;
+  box-shadow:0 22px 25px -16px #411d1752,0 5px 10px #65371f19,inset 0 0 0 1px #fff9;
+}
+.print::after {border:1px solid #b2834559;border-radius:2%}
+.print .dedication {font-size:6cqw}
+.print #recipient {top:11%;padding-bottom:.12em}
+.print .flowers {inset:21% 1% 8%;-webkit-mask:none;mask:none;overflow:visible}
+.print .flowers img {
+  position:absolute;top:50%;left:50%;width:99%;margin:0;-webkit-mask:none;mask:none;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 5px 5px #64112b26);
+}
+.print .edge {font-size:max(9px,3.3cqw);padding-inline:4%}
+.print .edge i {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:17cqw;height:17cqw;
+  background:transparent url(/img/mohur-kicik.webp) center/contain no-repeat;
+}
+main form {margin-bottom:10px}
+.ribbon-tools:not([hidden]) {
+  display:flex;justify-content:space-evenly;align-items:center;gap:4px;
+  margin-top:5px;color:var(--wax);
+}
+.ribbon-tools button {
+  display:flex;gap:6px;justify-content:center;align-items:center;
+  min-height:44px;padding:6px 2px;font-size:14px;line-height:1.25;font-weight:700;
+}
+.ribbon-tools svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;flex:none}
+.ribbon-tools button + button {color:#4e3931}
+.bar [data-write] {color:#ffdfab;text-decoration:underline;text-underline-offset:4px}
+#tag {
+  width:min(94%,405px);height:fit-content;max-height:95vh;max-height:95dvh;overflow:auto;overscroll-behavior:contain;
+  background:radial-gradient(ellipse at 30% 49%,#ebd8bd,#fcf5e9 68%);border-radius:19px;
+  color:#4c2024;padding:12px clamp(14px,5vw,26px) 13px;box-shadow:0 16px 46px #29101940;
+}
+#tag[open] {display:block}
+#tag::backdrop {background:#231019b8}
+.tag-header {display:flex;justify-content:space-between;align-items:center;gap:6px}
+#tag h2 {font:600 clamp(22px,6.25vw,29px)/1.12 'Cormorant Garamond',serif;margin:0}
+#tag-close,.tag-file {min-height:44px;font-size:13px;font-weight:700;white-space:nowrap}
+#tag-note {margin:4px 0 18px;text-align:left;color:#574237;font-size:14px;line-height:1.45}
+.tag-target {display:block;text-align:center}
+.tag-target img {
+  display:block;margin:auto;width:min(86%,32svh,242px);min-width:173px;height:auto;
+  background:white;box-shadow:0 14px 18px -9px #4c211b4a,0 2px 4px #5c2b1c26;
+}
+.tag-target span,.tag-file {display:flex;align-items:center;justify-content:center}
+.tag-target span {
+  margin-top:22px;background:var(--wax);color:white;border-radius:36px;
+  min-height:48px;font-size:15px;font-weight:700;padding:8px;
+}
+.tag-file {text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px) {
+  main {padding-top:17px}
+  .print {width:clamp(145px,23svh,215px);margin-bottom:21px}
+  main form {margin:15px 0 5px}
+  main > section > p:first-of-type {font-size:14px}
+  .ribbon-tools button {font-size:clamp(12px,3.36vw,14px)}
+}
+@media (max-width:370px) {
+  .ribbon-tools button {gap:3px}
+  .ribbon-tools svg {width:14px}
+  .bar {gap:4px;line-height:1.2}
+  .bar button {padding-inline:3px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .print .flowers img {transition:transform .7s cubic-bezier(.25,.8,.3,1)}
+  .print:is(:focus-visible,:hover) .flowers img:last-child {transform:translate(-50%,-52%) rotate(5deg) scale(1.04)}
+  #tag[open] .tag-target img {animation:release-tag .48s cubic-bezier(.2,.8,.35,1)}
+  @keyframes release-tag {from {transform:translateY(-8px) rotate(-4deg)}}
+}

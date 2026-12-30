@@ -13,6 +13,8 @@
   <link rel="icon" href="/favicon.ico">
   <script type="module" crossorigin src="/buket/assets/index-O4-msFlE.js"></script>
   <link rel="stylesheet" crossorigin href="/buket/assets/index-wcJmz4gm.css">
+  <link rel="stylesheet" href="/buket/ribbon.css?v=1">
+  <script type="module" src="/buket/ribbon.js?v=1"></script>
 </head>
 <body>
   <header><a class="brand" href="/">Zərf</a><a href="/" data-ru="Все подарки →" data-en="All gifts →">Bütün hədiyyələr →</a></header>
@@ -20,17 +22,30 @@
     <button type="button" class="print" aria-label="Buket nümunəsini aç">
       <span class="dedication" data-ru="Тебе букет" data-en="A bouquet for you">Sənə bir buket var</span>
       <span id="recipient" dir="auto">Nərgiz</span>
-      <span class="flowers"><img src="/buket/assets/flowers-BDkC1izv.jpg" alt=""></span>
+      <span class="flowers">
+        <img src="/reveal/rose-base.webp" alt="" draggable="false">
+        <img src="/reveal/rose-top.webp" alt="" draggable="false">
+      </span>
       <span class="edge">Zərf <i></i> <span data-ru="Букет" data-en="Bouquet">Buket</span></span>
     </button>
     <section>
       <h1 data-ru="В каждом цветке записка." data-en="A note in every flower.">Hər çiçəkdə bir söz.</h1>
-      <p data-ru="Отправь ссылку. Человек откроет букет со своим именем на телефоне. Коснись цветка, чтобы прочитать записку." data-en="Send a link to a bouquet with their name on it. They tap each flower on their phone to read your notes.">Linki göndərirsən. O, telefonda öz adını görür. Hər çiçəyə toxunduqca sənin sözlərin açılır.</p>
+      <p data-ru="По ссылке откроется букет с именем. Спрячь в первых трёх цветах ваши воспоминания." data-en="The link opens a bouquet with their name. Hide a memory in each of the first three flowers.">Linki açanda öz adını görəcək. İlk üç güldə ortaq xatirələrinizi gizlət.</p>
       <form action="/numune/buket/">
         <label for="name" data-ru="Для кого букет?" data-en="Who’s it for?">Kimə hədiyyə edirsən?</label>
         <div class="row">
           <input id="name" placeholder="Adını yaz" maxlength="26" autocomplete="off" enterkeyhint="go" dir="auto">
           <button data-ru="Открыть пример →" data-en="Open preview →">Nümunəni aç →</button>
+        </div>
+        <div class="ribbon-tools" hidden>
+          <button type="button" data-write>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 1-5L17 3a2.8 2.8 0 0 1 4 4L9 19zM15 5l4 4M5 15l4 4"/></svg>
+            <span data-ru="Написать 3 записки" data-en="Write 3 notes">3 qeyd yaz</span>
+          </button>
+          <button type="button" id="show-tag" aria-haspopup="dialog" aria-controls="tag">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="9" r="1.6"/></svg>
+            <span data-ru="QR-бирка · демо" data-en="QR tag · demo">QR etiketi · demo</span>
+          </button>
         </div>
       </form>
       <div class="offer">
@@ -43,9 +58,23 @@
     </section>
   </main>
   <dialog aria-labelledby="demoTitle">
-    <div class="bar"><b id="demoTitle" data-ru="Букет · Пример" data-en="Bouquet · Preview">Buket · Nümunə</b><button id="close" data-ru="Закрыть ✕" data-en="Close ✕">Bağla ✕</button></div>
+    <div class="bar"><b id="demoTitle" data-ru="Букет · Пример" data-en="Bouquet · Preview">Buket · Nümunə</b>
+      <button type="button" hidden data-write data-ru="Свои записки" data-en="Write notes">Qeyd yaz</button>
+      <button id="close" data-ru="Закрыть ✕" data-en="Close ✕">Bağla ✕</button></div>
     <div id="stage"><span data-ru="Загрузка…" data-en="Loading…">Yüklənir…</span></div>
     <div class="bar"><a id="separate" target="_blank" rel="noopener" data-ru="Отдельно →" data-en="Open in tab →">Ayrıca aç →</a><a class="order"><b data-ru="Спросить в WhatsApp" data-en="Ask on WhatsApp">WhatsApp-da soruş</b><span></span></a></div>
+  </dialog>
+  <dialog id="tag" aria-labelledby="tag-title" aria-describedby="tag-note">
+    <div class="tag-header">
+      <h2 id="tag-title" data-ru="Бирка для букета" data-en="Bouquet tag">Buket etiketi</h2>
+      <button type="button" id="tag-close" autofocus data-ru="Закрыть ✕" data-en="Close ✕">Bağla ✕</button>
+    </div>
+    <p id="tag-note" data-ru="Нажми на бирку или наведи камеру на код. Это публичный пример без твоих записок." data-en="Tap the tag or scan it with another phone. This public sample does not include your notes.">Etiketə toxun və ya kodu başqa telefonla skan et. Bu açıq nümunədə şəxsi qeydlərin yoxdur.</p>
+    <a class="tag-target">
+      <img width="520" height="760" alt="">
+      <span data-ru="Открыть пример здесь →" data-en="Open the sample here →">Nümunəni burada aç →</span>
+    </a>
+    <a class="tag-file" target="_blank" rel="noopener" data-ru="PDF для печати · 65 × 95 мм" data-en="Print PDF · 65 × 95 mm">Çap üçün PDF · 65 × 95 mm</a>
   </dialog>
 </body>
 </html>
